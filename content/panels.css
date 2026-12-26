@@ -1,0 +1,140 @@
+/* Memory: a register of named cells. Order and location stay stable on Step. */
+#editor #runtime > h2 {
+  display:flex; align-items:center; gap:9px; margin:4px 0 0; font-weight:800;
+}
+#editor #runtime > h2::before {
+  content:''; box-sizing:border-box; width:18px; height:14px;
+  border:2px solid #235e52; border-radius:3px;
+  background:repeating-linear-gradient(90deg,#235e52 0 2px,transparent 2px 4px) center/10px 6px no-repeat;
+}
+#cells {
+  position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px; padding:10px; margin:0 0 6px; flex:none;
+  background:#e8efe7; border:1px solid #cad9ce; border-radius:12px;
+  max-height:clamp(114px,22dvh,250px); overflow:auto; scrollbar-width:thin;
+}
+#cells>small { grid-column:1/-1 }
+.cell {
+  position:relative; align-self:stretch; min-width:0; padding:0 8px 7px;
+  border:1px solid #a9c2b2; border-radius:7px; background:#fffefa;
+  box-shadow:0 2px 0 #0f453b15; color:#133f37; direction:ltr;
+}
+.cell::before,.cell::after {
+  content:''; position:absolute; width:4px; height:25px; top:50%; transform:translateY(-50%);
+  background:repeating-linear-gradient(#85a797 0 4px,transparent 4px 7px);
+}
+.cell::before { right:100% }
+.cell::after { left:100% }
+.cell-label {
+  display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 5px;
+  padding-block:6px 5px; font:700 16px/1.3 Consolas,monospace; border-bottom:1px solid #dce6dd;
+}
+.cell-label bdi { overflow-wrap:anywhere; max-width:100% }
+.cell-label small { font:700 11px/1.4 Cairo,sans-serif; color:#476358 }
+.cell-value {
+  display:grid; place-items:center; position:relative; padding:6px 0 0;
+  font:700 21px/1.3 Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere;
+}
+.cell-value bdi { min-width:0; max-width:100%; unicode-bidi:isolate }
+.cell.constant { border-style:dashed; background:#f5f7f3 }
+.cell.changed { background:#fff0cc; border-color:#b47c20; box-shadow:0 0 0 1px #b47c20 }
+.cell.changed .cell-label { border-color:#e3c488 }
+.change-marker { color:#895816; font:700 14px/1 sans-serif; position:absolute; inset:10px auto auto 0 }
+.cell.changed .cell-value { padding-inline:12px }
+
+/* The screen is output-only: the bezel, status light and caption stay outside
+   the program's four lines. No synthetic prompt or line numbers in the data. */
+#monitor {
+  --line-height:23px;
+  flex:none; border:1px solid #0a2f2c; border-radius:12px; padding:0 7px 7px;
+  background:#193f3c; box-shadow:0 2px 0 #123a3217; overflow:hidden;
+}
+#editor #runtime #monitor h2 {
+  display:flex; align-items:center; gap:7px; height:32px; padding:0 5px;
+  margin:0; color:#f6f3e8; font:700 13px/1.6 Cairo,sans-serif;
+}
+#monitor h2::before {
+  content:''; width:14px; height:9px; border:1.5px solid currentColor; border-radius:2px;
+  box-shadow:0 4px 0 -3px currentColor;
+}
+#monitor h2::after {
+  content:''; margin-inline-start:auto; width:7px; height:7px;
+  border-radius:50%; background:#8aaea6;
+}
+#monitor.writing h2::after { background:#89f4bb; box-shadow:0 0 6px #55e294a8 }
+#editor #runtime #monitor #results {
+  display:block; position:static; padding:0 10px; margin:0;
+  height:calc(4 * var(--line-height) + 16px); min-height:0; max-height:none;
+  background:#082622; color:#b0ffd6; border:solid #082622; border-width:8px 1px;
+  border-radius:7px; box-shadow:0 0 0 1px #426058;
+  font:700 17px/var(--line-height) Consolas,monospace; scrollbar-width:thin;
+  white-space:pre-wrap; overflow:auto; overflow-wrap:anywhere; unicode-bidi:plaintext;
+}
+#editor #runtime #monitor.writing { border-color:#27815f }
+
+#trace-open {
+  display:flex; gap:9px; align-items:center; justify-content:center; flex:none;
+  border:1px solid #a6c1b3; background:#f1f6ef; color:#144d41;
+  margin-top:5px; font-size:.95em; min-height:40px;
+}
+#trace-open:hover { background:#dcebe1 }
+#trace-open::before {
+  content:''; width:16px; height:13px; border-radius:2px; border:1.5px solid currentColor;
+  background:linear-gradient(currentColor,currentColor) 42% 50%/1px 100% no-repeat,
+    linear-gradient(currentColor,currentColor) 50% 45%/100% 1px no-repeat;
+}
+#trace-dialog { width:min(92vw,820px); max-width:96vw; margin:auto; padding:0 }
+#trace-dialog[open] { display:flex; flex-direction:column; max-height:88dvh }
+#editor #runtime #trace-title { display:block; margin:0; font-size:1.12em; color:white; overflow-wrap:anywhere }
+#trace-close { color:#fffbe9; background:transparent; border-color:#ffffff70; min-width:max-content }
+#trace-close:hover { background:#305d55 }
+#trace-scroll { overflow:auto; direction:ltr; padding:0; min-height:0 }
+#trace-scroll p { padding:1em; text-align:center }
+#trace-dialog table { min-width:100%; width:max-content; border-collapse:separate; border-spacing:0; font-size:1em }
+#trace-scroll :is(td,th) {
+  border:0; border-inline-end:1px solid #d2ded6; border-bottom:1px solid #d2ded6;
+  padding:8px 16px; text-align:center; font:600 16px/1.45 Consolas,monospace;
+}
+#trace-scroll td:nth-child(2) { text-align:left }
+#trace-scroll th {
+  font:800 15px/1.65 Cairo,sans-serif; padding:10px 16px;
+  position:sticky; top:0; z-index:1; background:#e6eee6; color:#164c43;
+}
+#trace-scroll tr { background:#fffef9 }
+#trace-scroll tr:nth-child(odd) { background:#f7f8f0 }
+#trace-scroll tr:last-child td { box-shadow:inset 0 -3px #256b5a }
+#trace-scroll :is(td,th):first-child { position:sticky; left:0; background:#e6eee6 }
+#trace-scroll th:first-child { z-index:2 }
+#trace-scroll { scroll-padding-top:52px }
+#trace-scroll td.delta { background:#ffe3a3; color:#5c3c07; font-weight:800 }
+#trace-scroll td.delta::before { content:'✦ '; font:700 12px sans-serif; color:#80520d }
+#trace-scroll button { padding:2px 10px; font-size:15px; min-width:38px; background:#eef4ed; border-color:#a2bdad }
+#trace-scroll button:hover,#trace-scroll tr:last-child button { background:#19564d; color:#fffefa }
+#trace-note { display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; padding:12px 18px; font-size:.92em }
+#trace-note span+span { color:#6f480b; background:#ffe3a3; padding:0 8px; border-radius:4px }
+#trace-note span+span::before { content:'✦ ' }
+
+@media(max-height:680px) {
+  #monitor { --line-height:20px }
+  #editor #runtime #monitor #results { font-size:16px }
+}
+.phone #editor #runtime > h2 { display:none }
+.phone #tree .node.current { scroll-margin-block:12px }
+@media(min-width:601px) and (max-width:800px) and (min-height:501px) {
+  #sidebar:has(#runtime:not([hidden])) { max-height:40dvh; padding-block:0 }
+  #editor #runtime {
+    display:grid; grid-template-columns:minmax(219px,1.1fr) repeat(2,minmax(0,1fr));
+    grid-template-rows:auto auto auto auto; gap:5px 8px;
+  }
+  #runtime :is(#inputs,#detail,#no-write) { grid-column:1/-1 }
+  #runtime #cursor { grid-area:2/1; min-width:0; width:100% }
+  #editor #runtime .row { grid-area:3/1; position:static; gap:3px }
+  #runtime #trace-open { grid-area:4/1 }
+  #editor #runtime > h2 { grid-area:2/2; margin:0 }
+  #runtime #cells { grid-area:3/2/5/3; margin:0; max-height:112px; padding:6px }
+  #runtime #monitor { grid-area:2/3/5/4; --line-height:19px; align-self:start }
+  #runtime .cell { padding-inline:4px }
+}
+.phone #trace-scroll button { min-height:44px; min-width:44px }
+.phone #trace-dialog .dialog-title { padding:7px 10px }
+.phone #trace-scroll :is(td,th) { padding:6px 9px; font-size:14px }

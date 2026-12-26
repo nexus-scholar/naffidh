@@ -1,0 +1,19 @@
+/node_modules/
+/build/
+/dist/
+/src-tauri/target/
+/src-tauri/gen/
+*.log
+.env*
+.DS_Store
+Thumbs.db
+*.pfx
+*.p12
+*.key
+*.pem
+# Local design history and private testing notes.
+/docs/STATE.md
+/docs/README-private.md
+/docs/identity/
+/UI-UX-PLAN.md
+/preview/REVIEW.md

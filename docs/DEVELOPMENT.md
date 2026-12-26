@@ -1,0 +1,75 @@
+# Developing Naffidh
+
+Use Node.js 24 or newer. A local installation of Chrome or Playwright Chromium is required for browser tests. `STUDIO_BROWSER` selects another installed Chromium channel.
+
+```sh
+npm ci
+npm run build
+npm run check
+npm run test:layout
+```
+
+Open `build/web/index.html` locally. `npm run check` runs TypeScript, rebuilds both frontends and the engine, then tests editing, execution, persistence, recovery, localization and hosting under a subfolder. `npm run test:layout -- --zoom --preview` also checks 200% zoom in desktop Chrome and writes screenshots to `build/qa/naffidh/`.
+
+## Project structure
+
+| Directory | Responsibility |
+| --- | --- |
+| `src/core`, `src/language`, `src/playback` | Interpreter, expressions, printing and execution frames |
+| `src/editors` | Project format, compilation, source editing, diagram state and runner |
+| `src/components`, `content` | Preact components, HTML and responsive CSS |
+| `src/integrations` | Project storage, recovery, file handling and browser interactions |
+| `src/i18n` | Arabic and English UI text and diagnostics |
+| `src-tauri` | Windows app, file picker permissions and NSIS configuration |
+| `tests` | Unit tests, browser scenarios and native checks |
+
+Run this example in a Node.js ES module at the project root after building:
+
+```js
+import { compile, parseSource, run, frame } from './build/engine.js';
+
+const parsed = parseSource('ALGORITHM Double VAR X: INTEGER; BEGIN READ(X); WRITE(X * 2); END', 'en');
+if (!parsed.ok) throw new Error(parsed.message);
+const compiled = compile(parsed.project, 'en');
+if (!compiled.ok) throw new Error(compiled.message);
+const trace = run(compiled.program, [7]);
+if (trace.status !== 'done') throw new Error(trace.status);
+console.log(frame(compiled.program, trace, trace.steps.length).output); // [14]
+```
+
+For a `.flow` file, call `decode(text)`, reject `null`, then use `compile(resolveFlow(project))`. Saved drafts may contain unfinished expressions. `createMachine(program)` supports interactive input and stepping. Handle waiting, input errors and the 1,000-event limit. Keep the engine independent of Preact, storage and OS APIs.
+
+## Website and offline ZIP
+
+Serve only the contents of `build/web/` at a stable URL such as `/course/tools/studio/`. Keep the relative paths, local fonts and licenses. Hosted visits require the server to load the editor. For disconnected use, distribute the ZIP and extract it before opening the page. Different browser profiles, origins and paths have separate project lists.
+
+## Debian and portable packaging
+
+On Linux, with a completed web build, Python 3 and `dpkg-deb`:
+
+```sh
+python3 scripts/package-linux.py
+npm run test:archives
+```
+
+The script verifies both extracted payloads byte for byte against `build/web/`. The browser test exercises those extracted copies offline. Set `STUDIO_CHROMIUM` to a Chromium executable if necessary. The `.deb` installs a desktop launcher, its icon and the same offline editor. It requires `xdg-utils` and a graphical browser.
+
+## Windows x64
+
+Use Tauri 2, Rust 1.94+ with a Windows target, the corresponding linker and resource compiler, and Microsoft Edge WebView2. The standard MSVC toolchain requires Visual Studio C++ Build Tools and the Windows SDK. For a GNU installation with MinGW `windres`, this PowerShell configuration uses Rust's self-contained linker:
+
+```powershell
+$env:RUSTUP_TOOLCHAIN='stable-x86_64-pc-windows-gnu'
+$env:RUSTFLAGS="-C link-self-contained=yes --remap-path-prefix=$env:USERPROFILE=/build"
+npm run windows -- --ci
+npm run test:windows -- --dialogs
+npm run stage:windows
+```
+
+`npm run windows:dev` opens a development window. Release packaging gathers the license files from the Windows Cargo dependency graph into `NOTICES.txt`. The standard installer can download WebView2 if needed. `npm run windows:offline` requests the larger installer that bundles the runtime. These variants share a build filename; save one separately before building the other.
+
+For the combined release, package on Linux first and stage Windows last. `dist/v<version>/` contains the artifacts and `SHA256SUMS`. The Windows preview is unsigned. Verify the actual publisher, version, signature status and checksums before publishing.
+
+`npm run test:windows` starts the executable with a disposable WebView2 profile and a temporary loopback debugging port. `--dialogs` operates the app's native file pickers on an interactive desktop. The GNU executable requires its adjacent `WebView2Loader.dll`.
+
+The optional `.\tests\installer.ps1` registers a temporary per-user installation, compares the installed files, runs the native checks and uninstalls the application. Run it on a test machine with WebView2, the staged build and no installed copy of Naffidh. It is intended for this unsigned NSIS preview.

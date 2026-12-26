@@ -1,0 +1,374 @@
+/* Temporary direction A preview. Remove the root class to restore Studio. */
+html.canvas-preview #workspace:has(#editor:not([hidden])) {
+  --ink: #103f3b;
+  --ink-deep: #092f2d;
+  --paper: #fbf8ef;
+  --line: #d7d4c3;
+  --brass: #ad792a;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+html.canvas-preview #workspace:has(#editor:not([hidden])) header {
+  min-height: 58px;
+  padding: 8px 20px;
+  gap: 7px;
+  background: #103d39;
+  border-bottom: 3px solid #b38843;
+}
+html.canvas-preview #workspace:has(#editor:not([hidden])) header .logo {
+  color: #fffaf0;
+  font: italic 700 22px/1.1 Georgia, serif;
+  letter-spacing: -.035em;
+}
+html.canvas-preview #workspace:has(#editor:not([hidden])) header .logo small {
+  display: block;
+  margin-top: 4px;
+  color: #e6c988;
+  font: 700 9px/1 Cairo, sans-serif;
+  letter-spacing: .24em;
+}
+html.canvas-preview #workspace:has(#editor:not([hidden])) header button {
+  min-height: 36px;
+  border-color: #ffffff35;
+  border-radius: 7px;
+  color: #fdf7e9;
+  background: #ffffff0a;
+  font-size: .96em;
+}
+html.canvas-preview #workspace:has(#editor:not([hidden])) header button:hover:enabled {
+  background: #fff7e5;
+  color: #103f3b;
+}
+html.canvas-preview #workspace:has(#editor:not([hidden])) header #language {
+  color: #f3d99d;
+  border-color: #d7b66e80;
+}
+html.canvas-preview #workspace:has(#editor:not([hidden])) header #save {
+  background: #e6c987;
+  color: #123c37;
+}
+
+html.canvas-preview #editor nav {
+  min-height: 64px;
+  padding: 8px 20px;
+  gap: 7px;
+  background: #fffdf7;
+  border: 0;
+  border-bottom: 1px solid #d6d8ca;
+  box-shadow: 0 3px 12px #163d3410;
+  z-index: 2;
+}
+html.canvas-preview #editor nav button {
+  border-radius: 8px;
+}
+html.canvas-preview #editor #name {
+  padding-inline: .8em;
+  border-color: #d5ddd1;
+  background: #f5f7ef;
+  color: #123f39;
+  white-space: nowrap;
+}
+html.canvas-preview #editor :is(#undo,#redo) {
+  border-color: transparent;
+  background: transparent;
+  color: #365f57;
+}
+html.canvas-preview #editor #views {
+  background: #eaece2;
+  border: 1px solid #daddcf;
+  border-radius: 10px;
+  padding: 3px;
+}
+html.canvas-preview #editor #views button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #3c5b53;
+  font-size: .96em;
+}
+html.canvas-preview #editor #views button[aria-pressed=true] {
+  background: #fffefa;
+  border-color: #d4dbd0;
+  color: #103e39;
+  box-shadow: 0 2px 5px #193a3018;
+}
+html.canvas-preview #editor #execute {
+  min-width: 8em;
+  border: 1px solid #0e554b;
+  background: #115b50;
+  color: #fffdf6;
+  box-shadow: 0 3px 0 #093b35;
+}
+html.canvas-preview #editor #execute:hover:enabled {
+  background: #0b493f;
+  color: white;
+}
+
+html.canvas-preview #editor #panes { background: #f6f4e9; }
+html.canvas-preview #editor aside {
+  background: #f8f8f1;
+  border-inline-end: 1px solid #d4dbcf;
+  padding-inline: 14px;
+}
+html.canvas-preview #editor #tool-list > h2,
+html.canvas-preview #editor #runtime h2,
+html.canvas-preview #editor #selection h2 {
+  color: #194a41;
+  font-size: 1em;
+  font-weight: 800;
+}
+html.canvas-preview #editor #tool-list > h2:after { background: #cfd9cc; }
+html.canvas-preview #editor .placement {
+  color: #536b60;
+  font-size: .9em;
+}
+html.canvas-preview #editor #palette { gap: 7px; }
+html.canvas-preview #editor #palette button {
+  min-width: 0;
+  min-height: 67px;
+  padding: 8px 10px;
+  border: 1px solid #d4dfd3;
+  border-radius: 9px;
+  background: #fffefa;
+  color: #16483f;
+  box-shadow: 0 2px 5px #173c3010;
+  line-height: 1.55;
+}
+html.canvas-preview #editor #palette button:hover {
+  border-color: #4d8274;
+  background: #eef5ec;
+}
+html.canvas-preview #editor #palette button:before { border-color: #337568; }
+html.canvas-preview #editor #palette bdi {
+  color: #8a6528;
+  font: 700 12px/1.5 Consolas, monospace;
+  letter-spacing: .04em;
+}
+html.canvas-preview #editor .add-names button {
+  border-color: #9bb9a9;
+  background: #edf4eb;
+  color: #1c574b;
+  font-size: .85em;
+}
+html.canvas-preview #editor #vars button {
+  border-color: #d6e0d5;
+  background: #fffefa;
+  border-radius: 8px;
+  color: #16463f;
+}
+html.canvas-preview #editor #vars small {
+  background: #f3edda;
+  color: #76591f;
+}
+html.canvas-preview #editor #selection:not(:empty) {
+  border-top: 2px solid #c59b53;
+  background: #f8f8f1;
+}
+
+html.canvas-preview #editor #canvas {
+  background-color: #f5f4eb;
+  background-image: radial-gradient(#bbcabd 0.85px, transparent 0.85px);
+  background-size: 22px 22px;
+}
+html.canvas-preview #editor .zoom {
+  justify-content: flex-start;
+  padding: 7px 12px;
+  gap: 4px;
+  background: #fbfaf3ed;
+  border-bottom: 1px solid #d9ddce;
+}
+html.canvas-preview #editor .zoom button {
+  background: #fffefa;
+  border-color: #d4ded3;
+  color: #27574e;
+  border-radius: 6px;
+}
+html.canvas-preview #editor .zoom #resume-edit {
+  background: #145c50;
+  border-color: #145c50;
+  color: white;
+}
+html.canvas-preview #editor #tree { color: #123f39; font-family:Consolas,monospace; }
+html.canvas-preview #editor #tree .terminal {
+  background: #164c43;
+  border-color: #164c43;
+  color: #f5dfaa;
+  box-shadow: 0 3px 0 #0b342e20;
+}
+html.canvas-preview #editor #tree .node:not(.decision):not(.counted) {
+  background: #fffefa;
+  border-color: #397468;
+  color: #123f39;
+  box-shadow: 0 3px 0 #173f301a;
+}
+html.canvas-preview #editor #tree .node.selected:not(.decision):not(.counted) {
+  background: #e5f1e9;
+  border-color: #185d50;
+  outline: 2px solid #185d50;
+  outline-offset: 3px;
+}
+html.canvas-preview #editor #tree .node.current:not(.decision):not(.counted) {
+  background: #ffe1a0;
+  border-color: #a46917;
+  outline: 3px solid #c18a30;
+  outline-offset: 3px;
+}
+html.canvas-preview #editor #tree .node.problem {
+  background: #ffe2cd !important;
+  color: #782918 !important;
+  outline: 3px solid #aa4225 !important;
+}
+html.canvas-preview #editor #tree .gap button {
+  background: #fffdf7;
+  border-color: #b18a48;
+  color: #825918;
+  box-shadow: 0 2px 5px #4c421b20;
+}
+html.canvas-preview #editor #tree .wires { color: #557e70; }
+html.canvas-preview #editor #tree .wires .lit { color: #a36a18; }
+
+html.canvas-preview #editor #runtime { padding: 9px 0 14px; gap: 5px; }
+html.canvas-preview #editor #runtime h2 { margin: 7px 0 0; }
+html.canvas-preview #editor #runtime .row { gap: 5px; }
+html.canvas-preview #editor #runtime .row button {
+  background: #fffefa;
+  border-color: #cbd9cd;
+  color: #194d43;
+  border-radius: 7px;
+}
+html.canvas-preview #editor #runtime #step {
+  background: #145d50;
+  border-color: #145d50;
+  color: #fffdf6;
+  box-shadow: 0 2px 0 #0c4037;
+}
+html.canvas-preview #editor #runtime #play {
+  background: #e7eee5;
+  color: #194d43;
+}
+html.canvas-preview #editor #inputs:not([hidden]) {
+  background: #fff4da;
+  border-inline-start: 4px solid #bb8937;
+  padding: 8px;
+}
+html.canvas-preview #editor #runtime #cursor { margin: 6px 0; }
+html.canvas-preview #editor #memory {
+  margin: 0;
+  padding: 10px 12px;
+  background: #fffefa;
+  border: 1px solid #d2ddd1;
+  color: #17483f;
+  line-height: 1.7;
+}
+html.canvas-preview #editor #results {
+  min-height: 47px;
+  padding: 9px 12px;
+  background: #123f39;
+  color: #ffe2a1;
+  border: 1px solid #123f39;
+}
+html.canvas-preview #editor #runtime summary {
+  background: #e9eee4;
+  color: #315b4f;
+  border: 1px solid #d5dfd3;
+}
+html.canvas-preview #editor footer {
+  min-height: 38px;
+  padding: 5px 20px;
+  background: #f7f6ed;
+  border: 0;
+  border-top: 1px solid #d4dbcf;
+  color: #47645a;
+  font-size: .92em;
+}
+html.canvas-preview #editor #count { color: #52614d; }
+html.canvas-preview #editor :focus-visible,
+html.canvas-preview #workspace:has(#editor:not([hidden])) header :focus-visible {
+  outline: 3px solid #ba8227;
+  outline-offset: 2px;
+}
+
+/* Keep the same node centers when the insertion buttons disappear on Run.
+   Leave the measured geometry of nested branches and Fit to Studio. */
+@media (min-width:941px) and (min-height:640px) {
+  html.canvas-preview #editor #scroll {
+    display:flex;
+    flex-direction:column;
+  }
+  html.canvas-preview #editor #tree {
+    margin-block:auto;
+    flex:none;
+  }
+  html.canvas-preview #editor #tree:not(.overview) > .gap {
+    height:max(44px,2.7em);
+  }
+  html.canvas-preview #editor #tree:not(.overview) > .node:not(.counted,.decision),
+  html.canvas-preview #editor #tree:not(.overview) > .terminal {
+    font-size:1.14em;
+  }
+  html.canvas-preview #editor #tree > .terminal {
+    font-family:Cairo,sans-serif;
+    font-size:1em;
+    line-height:1.15;
+    letter-spacing:.09em;
+    min-height:2.1em;
+    min-width:7em;
+  }
+  html.canvas-preview #editor #tree > .node.current:not(.counted,.decision) {
+    outline:0;
+    background:#ffdf97;
+    border-color:#966121;
+    box-shadow:0 0 0 5px #c184272b;
+  }
+  html.canvas-preview #editor #tree > .node.current:not(.counted,.decision,.problem) span::before { content:none; }
+  html.canvas-preview #editor #tree > .node.current:not(.counted,.decision,.problem)::after {
+    content:'';
+    position:absolute;
+    right:calc(100% + 15px);
+    width:0;height:0;
+    border:9px solid transparent;
+    border-left:13px solid #966121;
+  }
+  html.canvas-preview #editor #tree > .node.current:not(.counted,.decision) { position:relative; }
+  html.canvas-preview #editor #runtime .row button { min-height:42px; }
+  html.canvas-preview #editor #runtime #memory,
+  html.canvas-preview #editor #runtime #results {
+    font:700 18px/1.65 Consolas,monospace;
+    padding:12px 16px;
+    border-radius:10px;
+  }
+  html.canvas-preview #editor #runtime #memory {
+    background:repeating-linear-gradient(#fffefa 0 28.7px,#e8eadf 28.7px 29.7px) content-box,#fffefa;
+  }
+  html.canvas-preview #editor #runtime #results { min-height:58px; }
+  html.canvas-preview #editor #runtime h2 { margin-top:12px; }
+  html.canvas-preview #editor:has(#runtime:not([hidden])) #execute {
+    border:1px solid #aac2b9;
+    background:#eef4eb;
+    color:#154f47;
+    box-shadow:none;
+  }
+  html.canvas-preview #editor #views button[aria-pressed=true] {
+    background:#164c43;
+    color:white;
+    border-color:#164c43;
+  }
+  html.canvas-preview #editor #palette button {
+    font-size:.99em;
+    font-weight:700;
+  }
+  html.canvas-preview #editor #vars button {
+    padding-block:9px;
+    font-family:Consolas,monospace;
+  }
+  html.canvas-preview #editor #vars small { font:700 12px/1.5 Consolas,monospace; }
+}
+
+/* Preserve the application's compact and phone layout decisions. */
+@media (max-width: 800px) {
+  html.canvas-preview #editor nav { padding: 5px 8px; min-height: 0; }
+  html.canvas-preview #editor aside { padding-inline: 7px; }
+  html.canvas-preview #editor #palette button { min-height: 38px; padding: 3px; }
+  html.canvas-preview #editor .zoom { padding: 4px; justify-content: center; }
+  html.canvas-preview #editor footer { padding: 4px 8px; }
+}

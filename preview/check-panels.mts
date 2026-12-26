@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {chromium} from 'playwright-core';
+import {launchChromium} from '../infrastructure/tests/browser-harness.mts';
+
+const dir=resolve(import.meta.dirname,'../build/preview-2');
+const link=(file:string)=>pathToFileURL(resolve(dir,file+'.html')).href;
+const browser=await launchChromium(chromium);
+try{
+  for(const lang of ['ar','en']){
+    const p=await browser.newPage({offline:true,viewport:{width:1120,height:720}});
+    const errors:string[]=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    p.on('request',r=>{if(!/^(file:|data:)/.test(r.url()))errors.push(r.url());});
+    p.setDefaultTimeout(4000);
+    const click=(s:string)=>p.click(s);
+    const shot=async(name:string)=>{
+      await p.mouse.move(0,0);
+      await p.screenshot({path:resolve(dir,lang+'-'+name+'.png')});
+    };
+    await p.goto(link('index')+'#'+lang);
+    await p.evaluate(()=>document.fonts.ready.then(()=>true));
+    assert.equal(await p.getAttribute('html','lang'),lang);
+    await shot('edit');
+    const width=()=>p.locator('#sidebar').evaluate(el=>el.clientWidth);
+    const original=await width();
+    await p.press('#resize-tools',lang==='ar'?'ArrowLeft':'ArrowRight');
+    assert.equal(await width(),original+12);
+    const grip=await p.locator('#resize-tools').boundingBox();
+    assert(grip);
+    await p.mouse.move(grip.x+5,grip.y+40);await p.mouse.down();
+    await p.mouse.move(grip.x+(lang==='ar'?-40:50),grip.y+40);
+    await p.mouse.up();
+    assert(await width()>original+30);
+    await p.dblclick('#resize-tools');assert.equal(await width(),original);
+    await click('#toggle-tools');assert(await p.isHidden('#sidebar'));
+    await shot('folded');
+    await click('#tree .node');assert(await p.isVisible('#selection'));
+    await click('#toggle-tools');
+    await click('#execute');assert(await p.isVisible('#sidebar'));
+    assert(await p.locator('#inputs input').evaluate(el=>el===document.activeElement));
+    await shot('input');
+    await click('#trace-open');assert(await p.isVisible('#trace-scroll p'));
+    await p.keyboard.press('Escape');assert(await p.isVisible('#runtime'));
+    await p.fill('#inputs input','7');await p.press('#inputs input','Enter');
+    const changed=()=>p.locator('.changed .cell-label bdi').allTextContents();
+    assert.deepEqual(await changed(),['X']);
+    await click('#step');assert.deepEqual(await changed(),['Y']);
+    assert.equal(await p.innerText('.changed .cell-value bdi'),'14');
+    assert(await p.isVisible('#monitor.blank'));
+    await shot('run');
+    await click('#step');assert.deepEqual(await changed(),[]);
+    assert.equal(await p.innerText('#results'),'14');
+    await shot('output');
+    await click('#trace-open');
+    assert.equal(await p.locator('#trace-scroll tr').count(),4);
+    assert.deepEqual(await p.locator('td.delta').allTextContents(),['7','14']);
+    await shot('table');
+    await p.locator('#trace-scroll button').nth(1).click();
+    assert.equal(await p.inputValue('#cursor'),'2');
+    assert(await p.isVisible('#monitor.blank'));
+    assert.deepEqual(await changed(),['Y']);
+    await click('#trace-open');assert.equal(await p.locator('#trace-scroll tr').count(),3);
+    await p.keyboard.press('Escape');assert(await p.isVisible('#runtime'));
+    await click('#restart');assert.deepEqual(await changed(),[]);
+    await click('#execute');assert(await p.isHidden('#sidebar'));
+    await click('#toggle-tools');
+    await click('[data-view=source]');await click('#edit-code');
+    await p.fill('#code','ALGORITHM Count VAR I: INTEGER; BEGIN FOR I := 1 TO 6 DO WRITE(I); ENDFOR; END');
+    await click('#apply-code');await click('[data-view=diagram]');await click('#execute');
+    await click('#play');await click('#trace-open');
+    assert.equal(await p.innerText('#play'),lang==='ar'?'▶ تَشْغِيلٌ':'▶ Play');
+    await click('#trace-close');
+    await p.evaluate(()=>{
+      const step=document.querySelector<HTMLButtonElement>('#step')!;
+      for(let i=0;i<60&&!step.disabled;i++)step.click();
+    });
+    assert.equal(await p.innerText('#results'),'1\n2\n3\n4\n5\n6');
+    const measure=await p.locator('#results').evaluate(el=>{
+      const s=getComputedStyle(el);
+      return [(el.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom))/parseFloat(s.lineHeight),el.scrollTop];
+    });
+    assert.equal(measure[0],4);assert(measure[1]>0);
+    await shot('scroll');
+    await click('#trace-open');assert.equal(await p.locator('#trace-scroll tr:last-child td').count(),4);
+    await p.keyboard.press('Escape');
+    await p.goto(link('run')+'#'+lang);
+    assert.deepEqual(await changed(),['Y']);
+    await p.setViewportSize({width:768,height:900});
+    assert(await p.locator('#sidebar').evaluate(el=>el.scrollHeight<=el.clientHeight+1));
+    await shot('tablet');
+    for(const [width,height] of [[495,521],[360,800]]){
+      await p.setViewportSize({width,height});await p.waitForSelector('#workspace.phone');
+      assert(await p.isVisible('#cells'));
+      assert(await p.locator('#sidebar').evaluate(el=>el.scrollHeight<=el.clientHeight+1));
+      await shot('compact-'+width);
+      await click('#tab-screen');assert(await p.isHidden('#cells'));
+      await click('#tab-memory');await click('#tab-trace');await click('#trace-close');
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await p.setViewportSize({width:1120,height:720});
+    await p.waitForSelector('#workspace:not(.phone)');
+    await click('#execute');await click('#language');
+    assert.equal(await p.getAttribute('html','lang'),lang==='ar'?'en':'ar');
+    await click('#toggle-tools');assert(await p.isHidden('#sidebar'));
+    await click('#execute');assert(await p.isVisible('#cells'));
+    assert.deepEqual(errors,[]);
+    console.log(lang,'Sidebar, memory, rewind, trace dialog, playback pause, six outputs in four lines, compact controls passed.');
+    await p.close();
+  }
+}finally{await browser.close();}

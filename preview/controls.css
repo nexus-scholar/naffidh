@@ -1,0 +1,19 @@
+/* Review controls have their own layout and never take space from the chart. */
+#compare{
+  position:absolute;bottom:15px;left:16px;display:flex;align-items:center;
+  padding:3px;gap:2px;background:#fffef9;border:1px solid #b9c8bf;
+  border-radius:12px;box-shadow:0 3px 10px #103e3a0c;
+  font:700 13px/1.7 Cairo,sans-serif;z-index:2;
+}
+html[dir=ltr] #compare{right:16px;left:auto}
+#compare button{
+  border:0;background:none;min-height:34px;padding:4px 13px;
+  border-radius:8px;color:#365a54;cursor:pointer;font:inherit;
+}
+#compare button:hover{background:#f0efe3}
+#compare button[aria-pressed=true]{background:#154f47;color:white}
+#panes.split #compare,#panes:has(#code-pane:not([hidden])) #compare{display:none}
+@media (max-width:900px),(max-height:610px){
+  #canvas #compare{position:static;align-self:center;margin:3px auto;flex:none;padding:1px}
+  #compare button{min-height:36px;padding:2px 14px}
+}

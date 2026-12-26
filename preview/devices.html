@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naffidh · Mobile review</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#e3ede7;color:#123e39;font:600 15px/1.6 system-ui,sans-serif}
+  header{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px;background:#fffdf5}
+  button{min-height:40px;padding:3px 13px;font:inherit;border:1px solid #c0d0c6;border-radius:9px;background:none;color:inherit;cursor:pointer}
+  button[aria-pressed=true]{background:#174c44;color:white;border-color:#174c44}
+  output{margin-inline:8px;font:600 14px monospace}
+  main{display:grid;place-items:center;overflow:hidden;background:radial-gradient(#bbcec3 1px,transparent 1px) 0 0/18px 18px}
+  iframe{border:0;display:block;box-shadow:0 0 0 5px #173f3a,0 22px 64px #193f3c40;border-radius:14px;transform-origin:0 0}
+  #frame{direction:ltr}
+  @media(max-width:600px){
+    button{font-size:13px;padding:4px 8px;min-height:36px}
+    header{padding:5px;gap:3px}
+    output{display:none}
+  }
+</style>
+<header>
+  <button data-w="360" data-h="800">هَاتِفٌ</button>
+  <button data-w="360" data-h="480">لَوْحَةُ الْمَفَاتِيحِ</button>
+  <button data-w="844" data-h="390">أُفُقِيٌّ</button>
+  <button data-w="768" data-h="900">جِهَازٌ لَوْحِيٌّ</button>
+  <output dir="ltr"></output>
+</header>
+<main><div id="frame"><iframe title="Naffidh" srcdoc="APP_DOCUMENT"></iframe></div></main>
+<script>
+  const frame=document.querySelector('iframe'),box=document.querySelector('#frame');
+  const buttons=[...document.querySelectorAll('button')];
+  let preset=buttons[0];
+  function fit(){
+    const width=Number(preset.dataset.w),height=Number(preset.dataset.h);
+    const space=innerHeight-document.querySelector('header').offsetHeight;
+    const scale=Math.max(.1,Math.min(1,(innerWidth-26)/width,(space-30)/height));
+    document.querySelector('main').style.height=space+'px';
+    frame.style.width=width+'px';frame.style.height=height+'px';
+    frame.style.transform=`scale(${scale})`;
+    box.style.width=width*scale+'px';box.style.height=height*scale+'px';
+    document.querySelector('output').value=`${width} × ${height}`;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(preset===b)));
+  }
+  buttons.forEach(b=>b.onclick=()=>{preset=b;fit()});
+  const ar=buttons.map(b=>b.textContent);
+  function followLanguage(){
+    const root=frame.contentDocument?.documentElement;
+    if(!root)return;
+    function setLanguage(){
+      const labels=root.lang==='en'?['Phone','Keyboard space','Landscape','Tablet']:ar;
+      document.documentElement.lang=root.lang;
+      document.documentElement.dir=root.dir;
+      buttons.forEach((b,i)=>b.textContent=labels[i]);
+      fit();
+    }
+    setLanguage();
+    new MutationObserver(setLanguage).observe(root,{attributeFilter:['lang']});
+  }
+  frame.addEventListener('load',followLanguage);
+  window.addEventListener('resize',fit);
+  fit();
+</script>
+</html>

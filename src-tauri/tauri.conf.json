@@ -1,0 +1,38 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Naffidh",
+  "version": "0.1.0",
+  "identifier": "io.github.nexus-scholar.naffidh",
+  "build": {
+    "frontendDist": "../build/windows",
+    "beforeDevCommand": "npm run build:desktop",
+    "beforeBuildCommand": "npm run build:desktop"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Naffidh — نَفِّذْ",
+        "width": 1120,
+        "height": 720,
+        "minWidth": 640,
+        "minHeight": 420,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "nexus-scholar",
+    "homepage": "https://github.com/nexus-scholar/naffidh",
+    "targets": ["nsis"],
+    "resources": {"../build/NOTICES.txt": "NOTICES.txt"},
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "nsis": { "installMode": "currentUser", "languages": ["Arabic", "English"], "displayLanguageSelector": true }
+    }
+  }
+}

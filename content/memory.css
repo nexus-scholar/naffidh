@@ -1,0 +1,99 @@
+/* Keep every cell in declaration order. The number of columns depends on
+   available width, never on the current value or the execution cursor. */
+#editor #runtime #cells.compact-cells {
+  container-type:inline-size;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,89px),1fr));
+  align-content:start; padding:8px; gap:7px 10px; min-height:0;
+  max-height:212px; overscroll-behavior:contain; scrollbar-color:#6c9385 #e8efe7;
+  scroll-snap-type:y proximity; scroll-padding-block:8px;
+}
+#editor #runtime #cells.compact-cells .cell {
+  padding:0 6px 4px; display:flex; flex-direction:column; min-height:59px;
+  scroll-snap-align:start;
+}
+.compact-cells .cell-label {
+  padding:4px 0 3px; gap:1px 3px; font:700 14px/1.3 Consolas,monospace;
+}
+.compact-cells .cell-label small { font:700 10px/1.4 Cairo,sans-serif }
+.compact-cells .cell-value {
+  flex:1; font:700 19px/1.25 Consolas,monospace; padding-top:3px;
+}
+.compact-cells .change-marker { top:8px; font-size:12px }
+.compact-cells .cell.changed .cell-value { padding-inline:10px }
+.compact-cells .cell-value bdi { max-height:2.5em; overflow:auto; scrollbar-width:thin }
+@container (max-width:204px){
+  .compact-cells .cell-label { font-size:13px }
+}
+@media(min-width:801px) and (min-height:501px){
+  #editor #sidebar:has(.compact-cells) { padding-bottom:0 }
+  #editor #runtime:has(.compact-cells) { gap:3px; padding-block:5px }
+  #runtime:has(.compact-cells) #monitor { --line-height:21px }
+  #runtime:has(.compact-cells) #cells { margin-bottom:3px }
+}
+#editor:has(.compact-cells) #tree .current { scroll-margin-block:18px }
+@media(max-width:600px),(max-width:940px) and (max-height:500px){
+  #editor #runtime #cells.compact-cells { max-height:177px }
+  #editor #runtime #cells.compact-cells .cell { padding-inline:5px }
+  #runtime .compact-cells .cell-label { font-size:14px }
+}
+@media(max-width:340px){
+  #editor #runtime #cells.compact-cells {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,84px),1fr)); column-gap:8px;
+  }
+  #runtime .compact-cells .cell-label { font-size:13px }
+}
+/* Leave room for exactly two full rows of short cells when more follow. */
+html .phone #editor #runtime #cells.compact-cells:has(.cell:nth-child(7)) {
+  padding-block:8px; max-height:calc(2 * 59px + 7px + 18px);
+}
+.all-cells {
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  color:#15564a; background:transparent; border:0; font-size:13px; min-height:32px;
+  padding:0 5px; margin-inline-start:auto;
+}
+.all-cells::after {
+  content:''; width:12px; height:12px;
+  background:linear-gradient(currentColor,currentColor) top right/7px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) top right/2px 7px no-repeat,
+    linear-gradient(currentColor,currentColor) bottom left/7px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) bottom left/2px 7px no-repeat;
+}
+.phone #sheet-tools { position:relative }
+.phone #sheet-tools .all-cells { position:absolute; inset-inline-end:0; top:0; min-height:44px }
+.phone #runtime:has(.compact-cells) #sheet-handle { align-self:center; width:44% }
+@media(max-height:640px){
+  .phone #sheet-tools .all-cells { min-height:36px }
+  .phone #editor #runtime:has(.compact-cells) { gap:2px }
+}
+@media(min-width:601px) and (max-width:800px) and (min-height:501px){
+  #editor #runtime:has(.compact-cells) { align-items:start }
+  #editor #runtime:has(.compact-cells) #cursor { align-self:center }
+  #runtime:has(.compact-cells) #trace-open { align-self:end }
+  #runtime:has(.compact-cells) #monitor { align-self:center }
+}
+#memory-dialog {
+  width:min(94vw,690px); margin:auto; padding:0; max-height:91dvh;
+}
+#memory-dialog[open] { display:flex; flex-direction:column }
+#editor #runtime #memory-title {
+  display:block; color:#fffdf5; font-size:1.08em; margin:0; overflow-wrap:anywhere;
+}
+#memory-close { min-height:44px; background:transparent; border-color:#ffffff70; color:#fff; flex:none }
+#memory-close:hover { background:#256054 }
+#memory-list {
+  position:relative; display:grid; min-height:0; overflow:auto; gap:14px;
+  grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));
+  padding:16px; background:#e8efe7; scrollbar-width:thin; align-content:start;
+}
+#memory-list .cell-label { font-size:16px }
+#memory-list .cell-value { padding-block:13px 6px }
+#memory-list .change-marker { top:19px }
+.memory-foot {
+  display:flex; justify-content:space-between; padding:12px 16px; gap:8px;
+  flex-wrap:wrap; color:#214e46; font-size:14px;
+}
+.memory-foot span+span { color:#724b10 }
+@media(max-width:440px){
+  #memory-list { grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px; gap:10px }
+  #memory-dialog .dialog-title { padding:10px 12px }
+}
