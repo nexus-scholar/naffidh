@@ -13,7 +13,7 @@ const bundle=resolve(root,'src-tauri/target/release/bundle/nsis');
 const built=resolve(bundle,`${productName}_${version}_x64-setup.exe`);
 await mkdir(stage,{recursive:true});
 const installer=`${name}-${version}-windows-x64-unsigned-setup.exe`;
-const archives=[`${name}-${version}-portable.zip`,`${name}_${version}~preview1-1_all.deb`];
+const archives=[`${name}-${version}-portable.zip`,`${name}_${version}.preview1-1_all.deb`];
 const staged=(await readdir(stage)).filter(file=>file!==installer&&/\.(exe|deb|zip)$/i.test(file)).sort();
 async function checksum(file:string){
   const data=await readFile(resolve(stage,file));

@@ -34,13 +34,13 @@
 | --- | --- |
 | [Portable ZIP](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0/naffidh-0.1.0-portable.zip) | Recommended for classrooms. Extract all files together and open `index.html` in a modern browser. No installation or internet connection needed. |
 | [Windows x64](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0/naffidh-0.1.0-windows-x64-unsigned-setup.exe) | **Unsigned preview.** Windows may warn or block installation. Uses native file dialogs. Setup may need internet to install WebView2. |
-| [Ubuntu / Debian](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0/naffidh_0.1.0~preview1-1_all.deb) | Installs an Applications menu entry that opens the bundled offline editor in your default browser. Requires `xdg-utils`. |
+| [Ubuntu / Debian](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0/naffidh_0.1.0.preview1-1_all.deb) | Installs an Applications menu entry that opens the bundled offline editor in your default browser. Requires `xdg-utils`. |
 
 [Release notes](https://github.com/nexus-scholar/naffidh/releases/tag/v0.1.0) · [SHA-256 checksums](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0/SHA256SUMS)
 
 ### Try it with a class
 
-Open **Examples → Double**. Select **Both**, then **Run**. Enter `7`, press Enter and step once. `Y` is now `14`, yet the output is blank. Ask the class which instruction will display the value. Step again to run `WRITE(Y)`, then use **Back** or select step 2 in the **Trace table** to revisit the assignment.
+Open **Examples → Double a number**. Select **Both**, then **Run**. Enter `7`, press Enter and step once. `Y` is now `14`, yet the output is blank. Ask the class which instruction will display the value. Step again to run `WRITE(Y)`, then use **Back** or select step 2 in the **Trace table** to revisit the assignment.
 
 ![Double at END with 14 on the output screen](docs/screenshots/output-en.png)
 

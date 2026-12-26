@@ -49,7 +49,9 @@ def write(path, text):
 def package(out, stage):
     out.mkdir(parents=True, exist_ok=True)
     app = stage / "usr/share" / NAME
-    deb = out / f"{NAME}_{VERSION}~{CHANNEL}-1_all.deb"
+    # GitHub replaces '~' with '.' in asset names. Keep '~' in the control
+    # file so dpkg orders this preview before the final release.
+    deb = out / f"{NAME}_{VERSION}.{CHANNEL}-1_all.deb"
     portable = out / f"{NAME}-{VERSION}-portable.zip"
     actual = {p.relative_to(WEB).as_posix() for p in WEB.rglob("*") if p.is_file()}
     if actual != set(FILES):

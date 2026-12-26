@@ -14,7 +14,7 @@ Build a flowchart, edit its pseudocode, and follow the changes in memory and out
 | --- | --- |
 | `naffidh-0.1.0-portable.zip` | **Recommended.** Extract the whole ZIP and open `index.html` in your browser. The GitHub source archives require a build. |
 | `naffidh-0.1.0-windows-x64-unsigned-setup.exe` | **Unsigned Windows x64 preview.** Windows may display an unknown-publisher warning or block installation. Use the portable ZIP if your device requires signed applications. The installer may need internet for WebView2. |
-| `naffidh_0.1.0~preview1-1_all.deb` | Debian/Ubuntu launcher for the bundled offline browser editor. Requires a graphical browser and `xdg-utils`. |
+| `naffidh_0.1.0.preview1-1_all.deb` | Debian/Ubuntu launcher for the bundled offline browser editor. Requires a graphical browser and `xdg-utils`. |
 | `SHA256SUMS` | SHA-256 hashes of these three downloads. |
 
 **Moving from an earlier build:** export your projects as `.flow` files before switching. The new Windows app ID and new browser paths use separate local storage. No project data is uploaded or migrated automatically.
