@@ -14,6 +14,19 @@ assert.equal(shell('getprop','ro.kernel.qemu'),'1');
 mkdirSync('build/qa/android',{recursive:true});
 const capture=(name:string)=>writeFileSync(`build/qa/android/${name}.png`,adb('exec-out','screencap','-p'));
 const back=()=>shell('input','keyevent','KEYCODE_BACK');
+function tapDocumentControl(label:RegExp){
+  // ADB shells may have no controlling terminal. Write the hierarchy to a
+  // real file and select by accessible text, as picker IDs vary by image.
+  const path='/data/local/tmp/naffidh-picker.xml';
+  shell('rm','-f',path);
+  shell('uiautomator','dump',path);
+  const xml=shell('cat',path);
+  const nodes=xml.match(/<node\b[^>]*>/g)??[];
+  const control=nodes.find(n=>label.test(n)&&n.includes('enabled="true"'));
+  const box=control?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+  assert(box,`Missing ${label}: ${nodes.map(n=>n.match(/text="([^"]+)"/)?.[1]).filter(Boolean).join(', ')}`);
+  shell('input','tap',String((Number(box[1])+Number(box[3]))>>1),String((Number(box[2])+Number(box[4]))>>1));
+}
 console.log(adb('install',apk[0]).toString());
 shell('settings','put','secure','show_ime_with_hard_keyboard','1');
 console.log(shell('am','start','-W','-n',`${pkg}/.MainActivity`));
@@ -48,14 +61,18 @@ try{
   const tool=async(name:string)=>{await page.click('#more');await page.click(`[data-tool="${name}"]`);};
   await tool('language');
   await tool('save');
-  // Match the system picker's actual Save button, independent of screen size.
-  const xml=shell('uiautomator','dump','/dev/tty');
-  const button=xml.match(/<node [^>]*resource-id="android:id\/button1"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
-  assert(button,'Save button missing in Android DocumentsUI');
-  shell('input','tap',String((+button[1]+ +button[3])>>1),String((+button[2]+ +button[4])>>1));
+  tapDocumentControl(/text="save"|resource-id="android:id\/button1"/i);
   await page.getByText('File saved and verified.').waitFor({state:'attached'});
   assert.match(shell('ls','/sdcard/Download'),/Double\.flow/);
   console.log('Android document picker, export and read-back passed');
+  back();
+  await page.waitForSelector('#home:not([hidden])');
+  await page.click('[data-link=open]');
+  tapDocumentControl(/text="Double\.flow"/i);
+  await page.waitForSelector('#execute');
+  await page.waitForSelector('#session[data-state=sessionSaved]',{state:'attached'});
+  capture('reopened');
+  console.log('Android document import and autosave passed');
 }catch(error){
   capture('failure');
   console.error(shell('logcat','-d','-t','250').split('\n').filter(s=>/tauri|chromium|AndroidRuntime|naffidh/i.test(s)).slice(-25).join('\n'));
