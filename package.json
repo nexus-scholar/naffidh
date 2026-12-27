@@ -21,7 +21,7 @@
     "windows": "tauri build --bundles nsis",
     "windows:offline": "tauri build --bundles nsis --config src-tauri/offline.json",
     "windows:dev": "tauri dev",
-    "android:init": "tauri android init --ci --skip-targets-install && tauri icon content/naffidh.svg -o build/mobile-icons && node scripts/android-init.mts",
+    "android:init": "tauri android init --ci --skip-targets-install && tauri icon src-tauri/android/icon.json -o build/mobile-icons && node scripts/android-init.mts",
     "android:apk": "tauri android build --ci --apk --target aarch64",
     "build": "node scripts/build.mts",
     "build:desktop": "npm run build && node scripts/native-notices.mts",

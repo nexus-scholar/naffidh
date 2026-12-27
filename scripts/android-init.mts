@@ -14,6 +14,11 @@ const updated=xml
   .replace(/<activity(?!\s+android:windowSoftInputMode)/,'<activity android:windowSoftInputMode="adjustResize"');
 await writeFile(manifest,updated);
 const activity=resolve(main,'java/io/github/nexusscholar/naffidhpreview/MainActivity.kt');
-await readFile(activity);
+if(!(await readFile(activity,'utf8')).includes('package io.github.nexusscholar.naffidhpreview')){
+  throw Error('Unexpected Android package');
+}
 await copyFile(resolve(root,'src-tauri/android/MainActivity.kt'),activity);
 await cp(resolve(root,'build/mobile-icons/android'),resolve(main,'res'),{recursive:true});
+// The CLI scales legacy icons only. Keep the nodes inside the adaptive
+// launcher's 66 dp safe circle on its 108 dp canvas, even with a round mask.
+await copyFile(resolve(root,'src-tauri/android/ic_launcher.xml'),resolve(main,'res/mipmap-anydpi-v26/ic_launcher.xml'));
