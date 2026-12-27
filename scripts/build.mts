@@ -10,7 +10,7 @@ const styles=/<link rel="stylesheet" href="([^"]+\.css)">/g;
 const css=(await Promise.all(Array.from(page.matchAll(styles),match=>
   readFile(resolve(root,'content',match[1]),'utf8')))).join('\n');
 const html=page.replace(styles,(link,file)=>file==='studio.css'?link:'');
-async function frontend(target:'web'|'windows'){
+async function frontend(target:'web'|'windows'|'android'){
   const out=resolve(root,'build',target);
   await rm(out,{recursive:true,force:true});
   await mkdir(out,{recursive:true});
@@ -24,15 +24,19 @@ async function frontend(target:'web'|'windows'){
     cp(resolve(root,'fonts'),resolve(out,'fonts'),{recursive:true}),
     copyFile(resolve(root,'node_modules/preact/LICENSE'),resolve(out,'preact-LICENSE.txt')),
   ]);
-  if(target==='windows'){
+  if(target!=='web'){
     for(const [pkg,file] of [['api','LICENSE-MIT'],['plugin-dialog','LICENSE.spdx'],['plugin-fs','LICENSE.spdx']]){
       await copyFile(resolve(root,'node_modules/@tauri-apps',pkg,file),resolve(out,`tauri-${pkg}-${file}.txt`));
     }
   }
 }
-await Promise.all([
-  build({...common, entryPoints: ['src/engine.ts'], platform: 'neutral',
-    format: 'esm', outfile: 'build/engine.js'}),
-  frontend('web'),frontend('windows'),
-]);
-await copyFile(resolve(root,'build/web/naffidh.js'),resolve(root,'build/naffidh.js'));
+if(process.argv.includes('--android')){
+  await frontend('android');
+}else{
+  await Promise.all([
+    build({...common, entryPoints: ['src/engine.ts'], platform: 'neutral',
+      format: 'esm', outfile: 'build/engine.js'}),
+    frontend('web'),frontend('windows'),
+  ]);
+  await copyFile(resolve(root,'build/web/naffidh.js'),resolve(root,'build/naffidh.js'));
+}

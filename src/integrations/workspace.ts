@@ -364,6 +364,13 @@ export function startWorkspace(root:HTMLElement,display:WorkspaceDisplay,files?:
   });
   return {
     dirty,setView,layout,command,readFile,
+    back(){
+      if(home())return false;
+      // Going home keeps autosaved source drafts. The normal Home command
+      // asks for confirmation if local storage has not secured the changes.
+      command(running()?'execute':'home');
+      return true;
+    },
     insert(kind:Block['kind']){edit(kind,project().blocks.length);},
     diagram,source:sourceActions,
     editVariable,

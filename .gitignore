@@ -11,6 +11,12 @@ Thumbs.db
 *.p12
 *.key
 *.pem
+*.jks
+*.keystore
+*.apk
+*.aab
+key.properties
+keystore.properties
 # Local design history and private testing notes.
 /docs/STATE.md
 /docs/README-private.md

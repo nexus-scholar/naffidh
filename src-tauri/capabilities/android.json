@@ -1,0 +1,17 @@
+{
+  "identifier": "android",
+  "description": "Handle system Back and read and verify documents selected in Android's picker.",
+  "platforms": ["android"],
+  "windows": ["main"],
+  "permissions": [
+    "core:app:allow-register-listener",
+    "core:app:allow-remove-listener",
+    "core:app:allow-exit",
+    "core:resources:allow-close",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "fs:allow-open",
+    "fs:allow-read",
+    "fs:allow-write-text-file"
+  ]
+}
