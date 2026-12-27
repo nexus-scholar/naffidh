@@ -76,3 +76,4 @@ for(const field of ['source','inputs']){
 }
 cursor.addEventListener('input',renderFrame);
 execute();
+for(const control of el('program').elements)control.disabled=false;

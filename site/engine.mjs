@@ -6,18 +6,18 @@ function playground({t,escape}){
   return `<section class="lab" id="playground" aria-label="${t('جرّب المحرّك','Engine playground')}">
     <form id="program">
       <div class="lab-top"><label for="source">${icon('code')}${t('شبه الكود','Pseudocode')}</label>
-      <div class="presets"><button type="button" id="restore" title="${t('استرجاع المثال','Restore example')}" aria-label="${t('استرجاع المثال','Restore example')}">${icon('reset')}</button>
-      <select id="preset" dir="ltr" aria-label="${t('اختر مثالًا','Choose an example')}">
+      <div class="presets"><button disabled type="button" id="restore" title="${t('استرجاع المثال','Restore example')}" aria-label="${t('استرجاع المثال','Restore example')}">${icon('reset')}</button>
+      <select disabled id="preset" dir="ltr" aria-label="${t('اختر مثالًا','Choose an example')}">
         ${presets.map(({name,inputs,source})=>`<option data-inputs="${JSON.stringify(inputs)}" data-text="${encodeURIComponent(source)}">${name}</option>`).join('')}
       </select></div></div>
-      <textarea dir="ltr" id="source" maxlength="12000" autocomplete="off" spellcheck="false" wrap="off">${escape(presets[0].source)}</textarea>
+      <textarea disabled dir="ltr" id="source" maxlength="12000" autocomplete="off" spellcheck="false" wrap="off">${escape(presets[0].source)}</textarea>
       <div class="run-bar"><label for="inputs">${t('مدخلات','Inputs')} JSON</label>
-      <input dir="ltr" id="inputs" value="[7]" maxlength="2048" autocomplete="off" spellcheck="false">
-      <button type="submit">${icon('play')}${t('تشغيل','Run')}</button></div>
+      <input disabled dir="ltr" id="inputs" value="[7]" maxlength="2048" autocomplete="off" spellcheck="false">
+      <button disabled type="submit">${icon('play')}${t('تشغيل','Run')}</button></div>
     </form>
     <div class="inspector">
       <div class="lab-top">${t('نتيجة التنفيذ','Execution result')}<b id="status" dir="ltr"></b></div>
-      <p id="message" role="status"></p>
+      <p id="message" role="status">${t('جارٍ تحميل المحرّك…','Loading engine…')}</p>
       <div id="results" hidden>
         <div class="readouts" aria-live="polite"><div>${t('المخرجات','Output')}<samp id="output" dir="ltr"></samp></div>
           <div>${t('الذاكرة','Memory')}<samp id="memory" dir="ltr"></samp></div></div>

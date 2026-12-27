@@ -45,7 +45,18 @@ try{
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',response=>{if(!response.ok())errors.push(response.url());});
     for(const section of ['','guide/','developers/','engine/']){
-      await page.goto(home+section);
+      if(section==='engine/'){
+        // On a cold load a native submit would navigate away before JS binds.
+        let release!:()=>void;
+        const gate=new Promise<void>(resolve=>{release=resolve;});
+        await page.route(base+'engine.js',async route=>{await gate;await route.continue();},{times:1});
+        const load=page.goto(home+section);
+        await page.waitForURL(home+section,{waitUntil:'commit'});
+        await page.waitForSelector('#program button[type=submit]:disabled');
+        assert.equal(await page.locator('#program :is(input,button,textarea,select):enabled').count(),0);
+        release();
+        await load;
+      }else await page.goto(home+section);
       await page.evaluate(()=>document.fonts.ready);
       assert.equal(await page.getAttribute('html','lang'),lang);
       for(const href of await page.evaluate(()=>Array.from(document.links,a=>a.href)))links.add(href);
