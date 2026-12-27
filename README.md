@@ -2,6 +2,7 @@
 <h1 align="center">نَفِّذْ · Naffidh</h1>
 <p align="center"><strong>ارسمها. نفّذها. تتبّعها.</strong><br>Draw it. Run it. Trace it.</p>
 <p align="center"><a href="https://nexus-scholar.github.io/naffidh/">الموقع · Website</a> · <a href="https://nexus-scholar.github.io/naffidh/studio/">افتح الاستوديو · Open studio</a> · <a href="https://nexus-scholar.github.io/naffidh/guide/">دليل الاستخدام</a> · <a href="https://nexus-scholar.github.io/naffidh/en/guide/">Tutorial</a> · <a href="https://nexus-scholar.github.io/naffidh/en/developers/">Integrations</a></p>
+<p align="center"><a href="https://nexus-scholar.github.io/naffidh/engine/">جرّب محرّك التنفيذ</a> · <a href="https://nexus-scholar.github.io/naffidh/en/engine/">JavaScript engine playground</a> · <a href="https://nexus-scholar.github.io/naffidh/naffidh-engine.zip">Starter ZIP</a></p>
 <p align="center"><a href="https://github.com/nexus-scholar/naffidh/releases">التنزيلات · Downloads</a> · <a href="#english">English</a> · <a href="docs/DEVELOPMENT.md">Developer guide</a> · <a href="LICENSE">MIT</a></p>
 
 <div dir="rtl">

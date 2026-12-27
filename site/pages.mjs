@@ -1,5 +1,6 @@
 import {icon} from './icons.mjs';
 import {developers} from './developers.mjs';
+import {engine} from './engine.mjs';
 
 const repo='https://github.com/nexus-scholar/naffidh';
 const mark=text=>`<span class="mark">${text}<svg aria-hidden="true" viewBox="0 0 220 22" preserveAspectRatio="none"><path d="M4 16Q93-1 215 10Q118 6 27 19" fill="none" stroke="#ffbb36" stroke-width="7" stroke-linecap="round"/></svg></span>`;
@@ -14,20 +15,24 @@ export function render({lang,section,root,frames}){
   const other=root+(ar?'en/':'')+page;
   const name=t('نَفِّذْ','Naffidh');
   const nav=[['',t('الرئيسية','Home')],['#features',t('المزايا','Features')],['#downloads',t('التنزيلات','Downloads')],
-    ['guide/',t('دليل الاستخدام','Tutorial')],['developers/',t('للمطوّرين','Developers')]];
+    ['guide/',t('دليل الاستخدام','Tutorial')],['developers/',t('للمطوّرين','Developers')],['engine/',t('المحرّك','Engine')]];
   const title=section?nav.find(([url])=>url===page)[1]:t('استوديو الخوارزميات','Algorithm Studio');
   const intro=t('ارسم مخططًا انسيابيًا أو اكتب الخوارزمية نصيًا، ثم تتبّع تغيّر القيم في الذاكرة خطوة بخطوة.','Draw a flowchart or write pseudocode, then watch the values in memory change one instruction at a time.');
   const studio=`<a class="button primary" data-studio href="${root}studio/" ${section?'target="_blank" rel="noopener"':''}>${icon('play')}${t('افتح الاستوديو','Open studio')}</a>`;
   const logo=`<a class="brand" href="${home}"><img src="${root}studio/naffidh.svg" alt="" width="44" height="44">${name}</a>`;
-  const body=section==='developers'?developers({t,repo,home,root,studio,escape}):
+  const docs={t,repo,home,root,studio,escape,mark};
+  const body=section==='developers'?developers(docs):section==='engine'?engine(docs):
     section==='guide'?guide({t,studio,root,ar,frames}):landing({t,home,studio,ar,frames,intro});
+  const description=section==='engine'?t('جرّب محرّك نَفِّذْ وابنِ مصحّحًا أو أداة تتبّع باستخدام JavaScript.','Try the Naffidh JavaScript engine. Build a grader, interactive exercise or trace viewer with runnable examples.'):
+    section==='developers'?t('أضف محرّر الخوارزميات إلى درس أو استضفه على منصّتك.','Embed the studio, self-host the editor, or build a custom tool using the Naffidh engine.'):intro;
   return `<!doctype html>
 <html lang="${lang}" dir="${ar?'rtl':'ltr'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${name} — ${title}</title><meta name="description" content="${intro}">
+<title>${name} — ${title}</title><meta name="description" content="${description}">
 <link rel="alternate" hreflang="ar" href="${root}${page}"><link rel="alternate" hreflang="en" href="${root}en/${page}">
 <link rel="icon" href="${root}studio/naffidh.svg"><link rel="stylesheet" href="${root}style.css">
-<script defer src="${root}site.js"></script></head>
+${['developers','engine'].includes(section)?`<link rel="stylesheet" href="${root}docs.css">`:''}
+<script defer src="${root}site.js"></script>${section==='engine'?`<script type="module" src="${root}playground.js"></script>`:''}</head>
 <body><a class="skip" href="#main">${t('تخطَّ إلى المحتوى','Skip to content')}</a>
 <header><div class="wrap top">${logo}
 <nav id="nav" aria-label="${t('التنقل','Main')}">${nav.map(([url,label])=>`<a href="${home}${url}" ${url===page?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
@@ -56,8 +61,9 @@ function demo({t,ar,frames},start=2){
     <div class="transport">
       <button data-move="reset" title="${reset}" aria-label="${reset}">${icon('reset')}</button>
       <button data-move="prev" title="${prev}" aria-label="${prev}">${icon('prev')}</button>
-      <span aria-live="polite"><b data-count>${start}</b> / 3<span class="sr"></span></span>
+      <button data-move="play" aria-label="${t('تشغيل','Play')}">${icon('play')}${icon('pause')}</button>
       <button data-move="next" title="${next}" aria-label="${next}">${icon('next')}</button>
+      <span aria-live="polite"><b data-count>${start}</b> / 3<span class="sr"></span></span>
     </div>
   </div></div>`;
 }
@@ -85,6 +91,17 @@ function landing(ctx){
     <div class="features">${features.map(([symbol,a,e,ar,en])=>`<article><span class="tile">${icon(symbol)}</span><h3>${t(a,e)}</h3><p>${t(ar,en)}</p></article>`).join('')}</div>
     <a class="link" href="${home}guide/">${t('جرّب الدرس الأول','Try the first tutorial')}${icon('arrow')}</a>
   </div></section>
+  <section class="engine-banner wrap"><div>
+    <div class="eyebrow"><i></i>${t('للمطوّرين','For developers')}</div>
+    <h2>${t('محرّك نَفِّذْ في تطبيقك','Naffidh inside your app')}</h2>
+    <p>${t('دع طلابك يجرّبون حلولهم في صفحة الدرس. شغّل الخوارزمية، واختبرها بعدّة مدخلات، واعرض الخطوة التي تغيّرت فيها النتيجة.','Let students test a solution right inside a lesson. Run their pseudocode with different inputs and show the exact step where a value changed.')}</p>
+    <a class="link" href="${home}engine/">${t('جرّب المحرّك واستكشف الأمثلة','Try the engine and explore examples')}${icon('arrow')}</a>
+  </div><div class="mini-code" dir="ltr"><strong>${icon('terminal')} JavaScript</strong>
+    <pre><code><em>const</em> trace = <b>run</b>(program, [7]);
+<em>const</em> view = <b>frame</b>(program, trace, 3);
+
+view.memory  <span>// { X: 7, Y: 14 }</span>
+view.output  <span>// [14]</span></code></pre></div></section>
   ${downloads(t)}
   <section class="dark"><div class="wrap"><div><h2>${t('أضف نَفِّذْ إلى منصّتك','Bring Naffidh to your platform')}</h2>
     <p>${t('ضمّن المحرّر في درس، أو استخدم محرّك التنفيذ لبناء تمارينك.','Embed the editor in a lesson or use the engine to build exercises.')}</p></div>

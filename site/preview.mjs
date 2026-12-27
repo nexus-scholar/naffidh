@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {extname} from 'node:path';
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
-  '.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.flow':'application/octet-stream'};
+  '.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain','.flow':'application/octet-stream','.zip':'application/zip'};
 
 const server=createServer(async(req,res)=>{
   const path=req.url.split('?')[0];

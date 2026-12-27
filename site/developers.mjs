@@ -1,94 +1,89 @@
 import {icon} from './icons.mjs';
 
-export function developers({t,repo,home,root,studio,escape}){
-  const code=(label,text)=>`<div class="snippet" dir="ltr"><div>${label}<button class="copy-code">${icon('copy')}<span aria-live="polite">${t('نسخ','Copy')}</span></button></div><pre tabindex="0"><code>${escape(text)}</code></pre></div>`;
-  const guide=repo+'/blob/main/docs/DEVELOPMENT.md';
+export function snippet({t,escape},label,text){
+  // Highlight only trusted sample strings. Copy always reads the original text.
+  const tokens=/(\/\/[^\n]*|'[^'\n]*'|`[^`]*`|\b(?:import|from|const|function|return|if|throw|await|new|export)\b|\b\d+\b)/g;
+  const content=text.split(tokens).map((s,i)=>{
+    if(i%2===0)return escape(s);
+    const kind=s.startsWith('//')?'comment':/^['`]/.test(s)?'string':'keyword';
+    return `<span class="${kind}">${escape(s)}</span>`;
+  }).join('');
+  return `<div class="snippet" dir="ltr"><div>${label}<button class="copy-code">${icon('copy')}<span aria-live="polite">${t('نسخ','Copy')}</span></button></div><pre tabindex="0"><code>${content}</code></pre></div>`;
+}
+
+export function chapters(t,sections){
+  return `<div class="columns"><div class="toc">
+    <strong>${t('في هذه الصفحة','On this page')}</strong>
+    ${sections.map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')}
+    <a href="#main">${t('العودة للأعلى','Back to top')} ↑</a></div>
+    <div class="chapters">${sections.map(([id,name,body])=>`<section id="${id}"><h2><a href="#${id}">${name}</a></h2>${body}</section>`).join('')}</div></div>`;
+}
+
+export function developers(ctx){
+  const {t,repo,home,root,studio,mark}=ctx;
+  const code=(label,text)=>snippet(ctx,label,text);
+  const url='https://nexus-scholar.github.io/naffidh/studio/';
+  const routes=[
+    ['book','#web',t('أبني صفحة درس','I’m building a lesson'),t('اعرض الاستوديو بجانب السؤال ودع الطالب يسلّم حلّه في ملفّ واحد.','Put the studio beside a prompt and collect the student’s work as a single file.'),t('تضمين الاستوديو','Embed the studio')],
+    ['code',home+'engine/',t('أبني أداة تعليمية','I’m building a learning tool'),t('اكتب واجهتك الخاصة. يتولّى المحرّك تنفيذ الخوارزمية ويعطيك القيم عند كلّ خطوة.','Design your own interface. The engine runs pseudocode and gives you the values at every step.'),t('تجربة المحرّك','Explore the engine')],
+    ['globe','#host',t('أُجهّز قاعة حاسوب','I manage a computer lab'),t('وزّع نسخة تعمل دون اتصال أو شغّلها من خادم المدرسة على أجهزة التلاميذ.','Distribute an offline copy or serve the editor to every device on your school network.'),t('استضافة المحرّر','Host the editor')],
+  ];
   const sections=[
-    ['web','رابط أو إطار مضمّن','Link or embed',`
-      <p>${t('ضع رابطًا مباشرًا للاستوديو في منصّة الدروس، أو ضمّنه في صفحة واسعة باستخدام','Link directly to the hosted studio from your course, or give the editor a full-width panel using an')} <code>iframe</code>.</p>
-      ${code('HTML',`<a href="https://nexus-scholar.github.io/naffidh/studio/"
+    ['web',t('ضمّن الاستوديو في درس','Embed the studio in a lesson'),`
+      <p>${t('لنفترض أنّك تكتب درسًا عن الإدخال والإخراج. اطلب من الطالب مضاعفة عدد ثم تحديد التعليمة التي تظهر عندها النتيجة. يمكنك تقديم التمرين كاملًا في منصّتك دون كتابة أيّ JavaScript.','Suppose you’re writing a lesson on input and output. Ask the learner to double a number and identify the instruction that prints it. You can deliver the whole exercise inside a course page with a few lines of HTML.')}</p>
+      <h3>${t('ابدأ برابط','Start with a link')}</h3>
+      <p>${t('في نظام إدارة التعلّم، أضف الرابط التالي كمورد يفتح في علامة تبويب جديدة. هذا أنسب للهواتف وللمنصّات التي تحذف الإطارات المضمّنة.','In an LMS, add the URL below as a resource and choose “Open in a new tab”. This gives phones the whole screen and works in course editors that strip embedded HTML.')}</p>
+      ${code('URL',url)}
+      <h3>${t('أو اجعل التمرين جزءًا من الصفحة','Keep the exercise on the page')}</h3>
+      <p>${t('ضع هذا المقطع تحت نصّ التمرين. يتأخّر تحميل المحرّر إلى أن يقترب الطالب منه عند التمرير. احتفظ بالرابط المستقلّ تحسّبًا لقيود التخزين أو التنزيل داخل الإطار.','Paste this below the prompt. The browser can wait to load the studio until the learner scrolls near it. Keep the standalone link for browsers that restrict downloads or storage in frames.')}</p>
+      ${code('HTML',`<a href="${url}"
    target="_blank" rel="noopener">Naffidh</a>
 
-<iframe title="Naffidh"
-  src="https://nexus-scholar.github.io/naffidh/studio/"
+<iframe title="Naffidh — Double a number"
+  src="${url}"
   style="width:100%;height:85vh;border:0"
   loading="lazy"></iframe>`)}
-      <p>${t('قد يقيّد المتصفّح التخزين والتنزيلات داخل الإطار. وفّر رابطًا مستقلًا واطلب تصدير نسخة من العمل. لا توجد واجهة للتحكّم عن بُعد عبر الرسائل أو لتحميل مشروع من عنوان URL.','Browsers can restrict storage and downloads inside frames. Keep a standalone link and encourage exports. The editor has no postMessage control API or URL parameter for loading projects.')}</p>`],
-    ['host','الاستضافة والعمل دون اتصال','Self-hosting & offline use',`
-      <p>${t('نزّل النسخة المحمولة وفكّ ضغطها، أو ابنِ المشروع من المصدر باستخدام Node.js 24 فأحدث. ثبّت إصدارًا محدّدًا قبل دمجه.','Extract the portable ZIP or build from source with Node.js 24+. Pin the revision you integrate.')}</p>
+      <p class="note">${t('جرّب الصفحة بحساب طالب. إذا ظهر إطار فارغ فتحقّق من سماح سياسة','Test with a student account. If the frame is blank, check that your page’s')} <code>frame-src</code> ${t('للنطاق','policy permits')} <code>https://nexus-scholar.github.io</code>. ${t('لا يستطيع الإطار إرجاع الدرجة أو المشروع عبر','The studio has no grading or project exchange API over')} <code>postMessage</code>.</p>
+      ${studio}`],
+    ['files',t('وزّع تمرينًا واجمع الحلول','Distribute and collect an assignment'),`
+      <p>${t('ملفّ <bdi>.flow</bdi> هو وسيلة نقل المشروع بينك وبين الطالب. يتضمّن التعليمات والتعريفات. يظلّ سجلّ التنفيذ في جلسة الطالب، لذا حدّد في السؤال قيم الإدخال التي ستستخدمها عند مراجعة الحلّ.','A <code>.flow</code> file carries the algorithm and declarations between the course and the editor. It carries no execution history. Include the inputs you’ll use for review in the assignment itself.')}</p>
+      <ol>
+        <li>${t(`أرفق <a href="${root}Double.flow" download>Double.flow</a> بالدرس واطلب من الطالب تحويل المضاعفة إلى تثليث.`,`Attach <a href="${root}Double.flow" download>Double.flow</a> to your lesson. Ask the learner to change the program so it triples a number.`)}</li>
+        <li>${t('يختار الطالب «فتح» في الاستوديو، ثم يعدّل العملية ويجرّب العددين 7 و0. النتيجتان المتوقّعتان 21 و0.','The learner chooses Open in the studio, edits the calculation and tries 7 and 0. The expected outputs are 21 and 0.')}</li>
+        <li>${t('بعد تطبيق التعديلات يختار «حفظ نسخة» ويرفع الملفّ إلى منصّتك. لا يمكن لمنصّتك قراءة الحفظ التلقائي من متصفّح الطالب.','After applying edits, the learner chooses Save a copy and uploads the file to your assignment. Autosave stays in the learner’s browser.')}</li>
+      </ol>
+      <p>${t('لفحص الملفّات آليًا،','To review submissions in code,')} <a href="${home}engine/#files">${t('اقرأ المشروع','load the project')}</a> ${t('ثم مرّر البرنامج إلى','and pass the compiled program to')} <a href="${home}engine/#grade">${t('اختبارات التصحيح','your test cases')}</a>.</p>
+      <p>${t('في تطبيق أندرويد استخدم عنوان','On Android, share a')} <code>content://</code> ${t('مع إذن قراءة مؤقّت ونوع المحتوى','URI with a temporary read grant and MIME type')} <code>application/vnd.nexusscholar.naffidh+json</code>. ${t('إذا تجاهل مدير الملفّات نوع المحتوى فافتح الملفّ من الاستوديو.','If the provider drops the MIME type, use Open inside the studio.')}</p>`],
+    ['engine',t('ابنِ واجهتك الخاصة','Build your own interface'),`
+      <p>${t('إذا أردت إظهار تلميح بعد خطأ، أو تصحيح الإجابة في الصفحة نفسها، فاستخدم محرّك الاستوديو مباشرةً. أعطه شبه الكود والمدخلات، وستحصل على سجلّ بالتعليمات المنفّذة وقيم المتغيّرات قبل كلّ تعليمة وبعدها.','Use the engine directly when your page needs to respond to a mistake, score an answer or animate a diagram of your own. Give it pseudocode and inputs. It returns a sequence of events with memory before and after each instruction.')}</p>
+      <p id="steps">${t('على سبيل المثال، يمكن لموقعك إخفاء المخرجات والتوقّف عند الخطوة الثانية ليسأل: ما قيمة Y؟ ثم يكشف الإجابة دون إعادة تشغيل البرنامج.','For example, a quiz can pause at the second instruction and ask “What is Y?” while keeping later output hidden. Reveal the next step without rerunning the program.')}</p>
+      <a class="button primary" href="${home}engine/">${icon('code')}${t('المحرّك والأمثلة التفاعلية','Engine playground & examples')}</a>`],
+    ['host',t('استضف المحرّر على شبكتك','Host the editor on your network'),`
+      <h3>${t('من دون أدوات بناء','Use the ready-made build')}</h3>
+      <p>${t(`نزّل <a href="${home}#downloads">النسخة المحمولة</a> وفكّ الضغط. للتشغيل دون اتصال، انسخ المجلّد كاملًا وافتح <code>index.html</code>. وللتشغيل عبر الشبكة، انقل محتوياته إلى مسار ثابت على خادم ملفات الويب مثل <code>/tools/naffidh/</code>. غيّر رابط الإطار إلى هذا المسار.`,`Download the <a href="${home}#downloads">portable ZIP</a> and extract it. For offline use copy the entire folder and open <code>index.html</code>. For a school network put the contents on your static web server at a fixed path such as <code>/tools/naffidh/</code>. Point the iframe there.`)}</p>
+      <p>${t('افتح مثالًا ثم احفظ نسخة وأعِد فتحها على جهاز ثانٍ. جرّب هذا الاختبار بعد فصل الإنترنت. ستحتاج الأجهزة إلى الوصول إلى الخادم المحلي إذا لم تنسخ المجلّد إليها.','Open an example, export it and reopen it on a second device. Repeat with the internet disconnected. A network installation still needs access to the local server unless you copy the folder to each device.')}</p>
+      <p class="note">${t('يعتمد الحفظ على الملفّ الشخصي والأصل والمسار. اختر عنوانًا واحدًا والتزم به. في المخبر فعّل وضع الجهاز المشترك قبل البدء. يخفي هذا المشاريع ويوقف الحفظ، ويمكن تعطيله. لعزل أعمال الطلبة استخدم حسابات منفصلة.','Keep the same URL. The browser profile, origin and path affect which saves appear. Shared computer mode hides projects and stops new saves, but anyone can switch it off. Use separate accounts for privacy.')}</p>
+      <h3>${t('البناء من إصدار محدّد','Build a pinned release')}</h3>
+      <p>${t('إذا كنت تحتاج إلى مراجعة المصدر أو تعديل الواجهة، ثبّت Git وNode.js 24 فأحدث. تستعمل الأوامر التالية وسمًا ثابتًا كي يحصل فريقك على النسخة نفسها.','If you need to audit the source or change the interface, install Git and Node.js 24+. This example checks out a release tag so your team builds the same revision.')}</p>
       ${code('Shell',`git clone --branch v0.1.0-android.1 ${repo}.git
 cd naffidh
 npm ci
 npm run build`)}
-      <p>${t('انسخ محتويات <code>build/web/</code> كاملة إلى مسار ثابت مثل <code>/course/studio/</code>، أو افتح <code>index.html</code> محليًا. احتفظ بالخطوط والرخص. التحميل من الموقع يتطلّب اتصالًا.','Serve all of <code>build/web/</code> at a stable path such as <code>/course/studio/</code>, or open <code>index.html</code> locally. Keep fonts and licenses together. A hosted page needs a connection to load.')}</p>
-      <p>${t('تختلف المشاريع باختلاف المتصفّح والملفّ الشخصي والأصل والمسار. لا توجد مزامنة أو حسابات. صدّر المشاريع قبل النقل، واعزل بيانات الطلاب عبر حسابات منفصلة.','Saved projects depend on the browser profile, origin and path. There is no account sync. Export before moving the site and use separate profiles to isolate student data.')}</p>
-      <a href="${home}#downloads">${t('النسخ المتاحة','Offline downloads')}</a>`],
-    ['engine','محرّك التنفيذ','Execution engine',`
-      <p>${t('لبناء تمارين أو مصحّح تلقائي، احفظ المثال في <code>demo.mjs</code> بجذر المشروع وشغّله بالأمر <code>node demo.mjs</code>. في المتصفّح استورد الوحدة داخل <code>script type="module"</code> عبر HTTP.','For exercises or an automated checker, save this as <code>demo.mjs</code> in the repo root and run <code>node demo.mjs</code>. In a browser, import it in a module script served over HTTP.')}</p>
-      ${code('JavaScript · demo.mjs',`import { parseSource, compile, run, frame } from './build/engine.js';
-
-const source = \`ALGORITHM Double
-VAR X, Y: INTEGER;
-BEGIN
-  READ(X);
-  Y ← X * 2;
-  WRITE(Y);
-END\`;
-const parsed = parseSource(source, 'en');
-if (!parsed.ok) throw Error(parsed.message);
-const result = compile(parsed.project, 'en');
-if (!result.ok) throw Error(result.message);
-const { program } = result;
-const trace = run(program, [7]);
-if (trace.status !== 'done') throw Error(trace.code);
-console.log(frame(program, trace, 2).memory); // X: 7, Y: 14
-console.log(frame(program, trace, trace.steps.length).output); // [14]`)}
-      <p>${t('الوحدة مستقلّة عن الواجهة. انسخ <code>build/engine.js</code> مع رخصة MIT أو استخدم مدخل TypeScript. حزمة المشروع خاصّة ولا تُنشر عبر npm. استخدم <code>ar</code> للرسائل العربية.','The engine has no UI dependency. Copy <code>build/engine.js</code> with the MIT license or use the TypeScript entry point. The package is private and unpublished on npm. Pass <code>ar</code> for Arabic diagnostics.')}</p>
-      <a href="${root}engine.js" download>${t('تنزيل','Download')} engine.js</a> · <a href="${root}LICENSE.txt">MIT</a> · <a href="${repo}/blob/main/src/engine.ts">TypeScript</a>`],
-    ['steps','التنفيذ التفاعلي','Interactive stepping',`
-      <p>${t('أضف هذا المثال إلى الملف السابق. استخدم <code>getState()</code> للفحص، ومرّر قيمة من النوع المطلوب عند انتظار الإدخال.','Append this to the previous example. Inspect <code>getState()</code> and supply a correctly typed value only when the machine is waiting.')}</p>
-      ${code('JavaScript',`import { createMachine, STEP_LIMIT } from './build/engine.js';
-const machine = createMachine(program);
-let state = machine.getState();
-if (state.status === 'waiting') state = machine.provideInput(7);
-if (state.status === 'ready') state = machine.step();
-console.log(state.memory.Y); // 14
-state = machine.runUntilPause();
-console.log(state.status, STEP_LIMIT); // done 1000`)}
-      <p>${t('عالِج الحالات <code>ready</code> و<code>waiting</code> و<code>done</code> و<code>error</code> و<code>limited</code>. يتوقّف التنفيذ عند 1000 حدث. لعرض الماضي مرّر رقم الخطوة إلى <code>frame</code>؛ تغيير الإدخال يتطلّب تشغيلًا جديدًا.','Handle ready, waiting, done, error and limited. Execution is capped at 1,000 events. Replay a prefix with <code>frame(program, state, k)</code>. To change an earlier input, start a new machine.')}</p>`],
-    ['files','تبادل ملفات المشاريع','Exchange .flow projects',`
-      <p>${t('وفّر ملفًا للتنزيل بجانب الدرس وافتحه من داخل الاستوديو. لاستيراده برمجيًا أضف الشيفرة التالية إلى مثال المحرّك.','Offer a downloadable file beside a lesson and open it from the studio. To import programmatically, append this to the engine example.')}</p>
-      ${code('JavaScript',`import { decode, encode, resolveFlow, print, fromProgram }
-  from './build/engine.js';
-
-function loadProject(text) {
-  const project = decode(text);
-  if (!project) throw Error('Invalid .flow file');
-  const checked = compile(resolveFlow(project), 'en');
-  if (!checked.ok) throw Error(checked.message);
-  return print(checked.program).text;
-}
-const text = encode(fromProgram(program));
-console.log(loadProject(text));`)}
-      <p>${t('تقبل الواجهة ملفات حتى 500,000 بايت بالإصدارات 1–4. قد تكون المسوّدة صالحة كملفّ لكنّها غير مكتملة للتنفيذ. تحقّق من الحجم قبل القراءة. على أندرويد استخدم نوع المحتوى التالي مع إذن قراءة مؤقّت.','Enforce the editor’s 500,000-byte file limit before reading. Versions 1–4 are supported. A valid draft can still fail compilation. On Android use a content URI with temporary read access and the MIME type below.')}</p>
-      <code>application/vnd.nexusscholar.naffidh+json</code><p><a href="${root}Double.flow" download>Double.flow</a> · <a href="${repo}/blob/main/src/editors/workspace.ts">${t('صيغة الملف','File format')}</a></p>`],
-    ['native','تخصيص الواجهة والتطبيقات','UI & native builds',`
-      <p>${t('لتعديل الواجهة ابدأ من <code>src/web.tsx</code> و<code>src/app.tsx</code> ومكوّنات Preact. طبقة الربط الداخلية ليست مكتبة واجهات مستقرّة. احفظ المحرّك مستقلًا واختبر الاتجاهين.','For a custom UI start at <code>src/web.tsx</code>, <code>src/app.tsx</code> and the Preact components. The internal mounting code is not a stable widget API. Keep the engine separate and test both text directions.')}</p>
-      <ul><li>Windows: <code>npm run windows</code> · Tauri 2, Rust, WebView2</li>
-      <li>Android: <code>npm run android:init</code> → <code>npm run android:apk</code> · JDK 17, SDK, NDK, Rust</li>
-      <li>Linux: <code>python3 scripts/package-linux.py</code> · Python 3, dpkg-deb</li></ul>
-      <p>${t('نفّذ أوامر كلّ منصّة في بيئتها بعد إعداد المتطلّبات. استخدم معرّفات ومفاتيح توقيع خاصّة بنسختك. احتفظ بإشعارات MIT وحقوق المكوّنات والخطوط.','Use each target’s build environment and prerequisites. Choose your own application IDs and signing keys for forks. Retain MIT, dependency and font notices.')}</p>
-      <a href="${guide}">${t('متطلّبات البناء والاختبارات','Build prerequisites & tests')}</a>`],
-    ['pages','النشر على GitHub Pages','GitHub Pages',`
-      <p>${t('استخدم الفرع الرئيسي الحالي للموقع. اختر من إعدادات المستودع','For the entire site use the current main branch. In the repository choose')} <bdi>Settings → Pages → Source → GitHub Actions</bdi>.</p>
-      ${code('Shell · main',`npm ci
-npm run build:site
-npm run test:site
-npm run preview:site`)}
-      <p>${t('عاين الموقع على','Preview at')} <code>http://127.0.0.1:8080/naffidh/</code>. ${t('ادفع التعديلات إلى','Push changes to')} <code>main</code>. ${t('ينشر سير العمل محتويات','The workflow deploys only')} <code>build/site/</code> ${t('فقط. عدّل الروابط عند تغيير المستودع أو إصدار التنزيلات.','after checks. Update public links for a fork or new releases.')}</p>
-      <a href="${repo}/blob/main/docs/PAGES.md">${t('تعليمات الصيانة','Maintenance instructions')}</a>`],
+      <p>${t('انشر محتويات <code>build/web/</code> فقط. حافظ على بنية المجلّدات والخطوط وملفات الرخص. إذا احتجت إلى المحرّك وحده فستجده في <code>build/engine.js</code>.','Serve only the contents of <code>build/web/</code>. Preserve the relative paths, fonts and license files. The separate engine module is at <code>build/engine.js</code>.')}</p>`],
+    ['pages',t('انشر نسختك على GitHub Pages','Publish your own GitHub Pages site'),`
+      <p>${t('لاستضافة المحرّر وحده، ضع محتويات النسخة المحمولة في مجلّد <code>docs/</code> بمستودع جديد مخصّص له. ادفع التعديلات إلى <code>main</code>، ثم اختر','For the editor alone, create a dedicated repository, place the extracted portable files in <code>docs/</code> and push to <code>main</code>. Choose')} <bdi>Settings → Pages → Deploy from a branch → main → /docs</bdi>.</p>
+      <p>${t('أمّا لنشر الموقع كاملًا بصفحاته والمحرّر، فانسخ المستودع الحالي إلى حسابك، وراجع الروابط، واتّبع','To publish the full bilingual website with the studio, fork the current repository, review the links, then follow the')} <a href="${repo}/blob/main/docs/PAGES.md">${t('دليل النشر عبر GitHub Actions','GitHub Actions instructions')}</a>.</p>`],
+    ['native',t('خصّص التطبيق أو ابنِ نسخة أصلية','Customize the UI or ship a native app'),`
+      <p>${t('إذا أردت إضافة شريط أدوات أو تغيير طريقة تخزين الملفات، ابدأ من','To add a toolbar or change the storage layer, start with')} <a href="${repo}/blob/main/src/app.tsx">src/app.tsx</a> ${t('ومكوّنات Preact في','and the Preact components in')} <code>src/components/</code>. ${t('طبقة الربط الداخلية تتغيّر مع المحرّر. ثبّت إصدارك واختبر الواجهة بالاتجاهين.','The internal mounting code can change between releases. Pin a revision and test both layout directions.')}</p>
+      <p>${t('اختر هدفًا بعد إعداد متطلّبات المنصّة في','Set up the target toolchain using the')} <a href="${repo}/blob/main/docs/DEVELOPMENT.md">${t('دليل البناء','build guide')}</a>:</p>
+      <ul><li>Windows · Tauri + WebView2: <code>npm run windows</code></li>
+      <li>Android · Tauri + SDK/NDK: <code>npm run android:init</code> → <code>npm run android:apk</code></li>
+      <li>Debian · ${t('مشغّل للمتصفّح المحلي','offline browser launcher')}: <code>python3 scripts/package-linux.py</code></li></ul>
+      <p>${t('استخدم معرّف تطبيقك ومفاتيح توقيعك، وأبقِ إشعارات MIT ورخص التبعيات والخطوط مع النسخة التي توزّعها.','Use your own app IDs and signing keys. Include MIT, dependency and font notices when redistributing.')}</p>`],
   ];
-  return `<div class="wrap docs"><div class="eyebrow"><i></i>${t('للمطوّرين','Developers')}</div><h1>${t('دليل الدمج','Integration guide')}</h1>
-    <div class="columns"><aside><strong>${t('في هذا الدليل','In this guide')}</strong>${sections.map(([id,a,e])=>`<a href="#${id}">${t(a,e)}</a>`).join('')}${studio}</aside>
-    <div>${sections.map(([id,a,e,html])=>`<section id="${id}"><h2>${t(a,e)}</h2>${html}</section>`).join('')}</div></div></div>`;
+  return `<div class="wrap docs"><div class="docs-head"><div class="eyebrow"><i></i>${t('دليل المطوّرين','Developer guide')}</div>
+    <h1>${t('ماذا تريد أن','What are you')} ${mark(t('تبني','building'))}${t('؟','?')}</h1>
+    <p>${t('اختر ما تحتاجه من نَفِّذْ، من محرّر جاهز لصفحة الدرس إلى محرّك JavaScript يعمل داخل تطبيقك.','Use the complete editor in your course, or take just the JavaScript engine and build your own experience around it.')}</p></div>
+    <div class="routes">${routes.map(([symbol,href,title,body,link])=>`<a class="route" href="${href}"><span class="tile">${icon(symbol)}</span><h2>${title}</h2><p>${body}</p><strong>${link}${icon('arrow')}</strong></a>`).join('')}</div>
+    ${chapters(t,sections)}</div>`;
 }

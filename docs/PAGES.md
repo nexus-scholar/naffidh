@@ -23,7 +23,9 @@ npm run preview:site
 Visit `http://127.0.0.1:8080/naffidh/`. Rebuild after edits, refresh the browser and use Ctrl+C to stop the preview.
 
 - [site/pages.mjs](../site/pages.mjs): navigation, homepage, downloads and tutorial. Each `t()` pair contains Arabic first, English second.
-- [site/developers.mjs](../site/developers.mjs): integration instructions and runnable examples.
+- [site/developers.mjs](../site/developers.mjs): integration guide and shared documentation layout.
+- [site/engine.mjs](../site/engine.mjs), [site/playground.js](../site/playground.js) and [site/docs.css](../site/docs.css): engine guide, live playground and documentation styles.
+- [site/examples.mjs](../site/examples.mjs): sample programs, code listings and starter files. The build uses `fflate` to package the examples, engine, sample project and license as `naffidh-engine.zip`. The ZIP and playground follow the current build of `main`.
 - [site/style.css](../site/style.css), [site/icons.mjs](../site/icons.mjs) and [site/site.js](../site/site.js): layout, illustration, controls, copy buttons and mobile navigation.
 - [site/build.mjs](../site/build.mjs): produces static HTML, sample project and demo frames, and copies the editor, engine, licenses and screenshots. Only `build/site/` is uploaded. Keep private materials outside that folder and its inputs.
 

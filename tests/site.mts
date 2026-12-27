@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {spawn, execFileSync} from 'node:child_process';
 import {once} from 'node:events';
-import {readFile} from 'node:fs/promises';
+import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
+import {unzipSync,strFromU8} from 'fflate';
 import {chromium} from 'playwright-core';
 import {launchChromium} from '../infrastructure/tests/browser-harness.mts';
 import {compile,decode,run,frame} from '../src/engine.ts';
@@ -12,6 +13,24 @@ const result=compile(project,'en');
 assert(result.ok);
 const trace=run(result.program,[7]);
 assert.deepEqual(frame(result.program,trace,3).output,[14]);
+
+const kit=unzipSync(await readFile('build/site/naffidh-engine.zip'));
+const dir=await mkdtemp('build/starter-');
+try{
+  for(const [file,data] of Object.entries(kit)){
+    assert.match(file,/^[\w.-]+$/);
+    await writeFile(`${dir}/${file}`,data);
+  }
+  for(const file of ['Double.flow','engine.js','LICENSE.txt']){
+    assert((await readFile(`build/site/${file}`)).equals(kit[file]));
+  }
+  const runExample=(name:string)=>execFileSync(process.execPath,[name+'.mjs'],{cwd:dir,encoding:'utf8'});
+  assert.match(runExample('demo'),/\[ 14 \]/);
+  assert.deepEqual(runExample('grade').match(/true|false/g),['true','false','false']);
+  assert.match(runExample('tutor'),/Enter B[\s\S]+Try an integer[\s\S]+\[ 9 \]/);
+  assert.match(runExample('replay'),/WRITE\(N\)[\s\S]+WHILE N > 0 DO/);
+  assert.match(runExample('project'),/WRITE\(Y\);/);
+}finally{await rm(dir,{recursive:true,force:true});}
 
 const browser=await launchChromium(chromium);
 const server=spawn(process.execPath,['site/preview.mjs'],{env:{...process.env,SITE_PORT:'0'}});
@@ -25,7 +44,7 @@ try{
     page.setDefaultTimeout(6000);
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',response=>{if(!response.ok())errors.push(response.url());});
-    for(const section of ['','guide/','developers/']){
+    for(const section of ['','guide/','developers/','engine/']){
       await page.goto(home+section);
       await page.evaluate(()=>document.fonts.ready);
       assert.equal(await page.getAttribute('html','lang'),lang);
@@ -35,12 +54,48 @@ try{
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${lang} ${section} ${width}`);
       }
       if(section==='developers/'){
-        const examples=(await page.locator('pre code').allTextContents()).filter(x=>x.startsWith('import ')).join('\n');
-        const log=execFileSync(process.execPath,['--input-type=module'],{input:examples,encoding:'utf8'});
-        assert.match(log,/done 1000/);
-        assert.match(log,/WRITE\(Y\)/);
+        assert.equal(await page.locator('.routes a').count(),3);
+        assert.equal(await page.locator('.route').nth(1).evaluate(a=>(a as HTMLAnchorElement).href),home+'engine/');
+      }else if(section==='engine/'){
+        const code=await page.locator('pre code').allTextContents();
+        for(const file of Object.keys(kit).filter(f=>/\.(mjs|html)$/.test(f))){
+          assert(code.includes(strFromU8(kit[file]).trim()),file);
+        }
+        const execute=async(inputs:string,status:string)=>{
+          await page.fill('#inputs',inputs);
+          await page.click('#program button[type=submit]');
+          assert.equal(await page.textContent('#status'),status);
+        };
+        assert.equal(await page.textContent('#output'),'[14]');
+        await execute('[12]','done');
+        assert.equal(await page.textContent('#output'),'[24]');
+        await page.press('#cursor','ArrowLeft');
+        assert.equal(await page.textContent('#output'),'[]');
+        assert.match(await page.innerText('#memory'),/Y = 24/);
+        await page.click('.raw summary');
+        const step=JSON.parse(await page.innerText('#step-json'));
+        assert.equal(step.after.Y,24);
+        assert.equal(step.output,null);
+        await execute('[]','waiting');
+        await execute('["7"]','error');
+        await execute('null','JSON');
+        await page.fill('#source','ALGORITHM');
+        await execute('[7]','parse');
+        await page.click('#restore');
+        assert.equal(await page.textContent('#output'),'[14]');
+        await page.selectOption('#preset','Maximum');
+        assert.equal(await page.textContent('#output'),'[9]');
+        await page.selectOption('#preset','Countdown');
+        assert.equal(await page.textContent('#output'),'[4,3,2,1]');
+        await execute('[500]','limited');
       }else{
         const click=(move:string)=>page.locator(`[data-move=${move}]`).click();
+        if(!section){
+          await page.waitForSelector('.demo.playing');
+          await page.waitForSelector('.demo[data-step="3"]');
+          await click('play');
+          assert(!await page.locator('.demo.playing').count());
+        }else assert(!await page.locator('.demo.playing').count());
         await click('reset');
         for(let i=0;i<3;i++)await click('next');
         assert.equal(await page.textContent('[data-value="2"]'),'14');
@@ -49,8 +104,11 @@ try{
         assert.equal(await page.textContent('[data-value="2"]'),'');
       }
     }
+    await page.emulateMedia({reducedMotion:'reduce'});
     await page.setViewportSize({width:390,height:844});
     await page.goto(home);
+    assert(!await page.locator('.demo.playing').count());
+    assert.equal(await page.evaluate(()=>document.getAnimations().length),0);
     await page.click('.toggle');
     await page.click('nav a[href$="#downloads"]');
     assert.equal(page.url(),home+'#downloads');
@@ -64,6 +122,16 @@ try{
     assert.equal(await page.getAttribute('html','lang'),lang);
     await page.close();
   }
+  const sample=await browser.newPage();
+  await sample.route(base+'kit/**',async route=>{
+    const file=new URL(route.request().url()).pathname.split('/').pop()!;
+    await route.fulfill({contentType:file.endsWith('.html')?'text/html':'text/javascript',body:Buffer.from(kit[file])});
+  });
+  await sample.goto(base+'kit/index.html');
+  await sample.fill('input','-5');
+  await sample.click('button');
+  assert.equal(await sample.textContent('output'),'-10');
+  await sample.close();
   for(const href of links){
     if(href.startsWith('https://github.com/nexus-scholar/naffidh'))continue;
     assert(href.startsWith(base),href);
@@ -74,7 +142,7 @@ try{
     else await response.body?.cancel();
   }
   assert.deepEqual(errors,[]);
-  console.log('Pages: both languages, six widths, links, demo, .flow, developer snippets and hosted editor passed.');
+  console.log('Pages: both languages, six widths, links, animation, reduced motion, engine playground, starter ZIP, .flow and hosted editor passed.');
 }finally{
   server.kill();
   await browser.close();

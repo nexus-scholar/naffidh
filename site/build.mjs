@@ -1,4 +1,6 @@
-import {mkdir, rm, cp, copyFile, writeFile} from 'node:fs/promises';
+import {mkdir, rm, cp, copyFile, writeFile, readFile} from 'node:fs/promises';
+import {strToU8, zipSync} from 'fflate';
+import {examples} from './examples.mjs';
 import {fileURLToPath} from 'node:url';
 import {double} from '../src/algorithms/double.ts';
 import {encode, fromProgram, run, frame} from '../build/engine.js';
@@ -9,18 +11,32 @@ const out='build/site';
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 await cp('build/web',`${out}/studio`,{recursive:true});
-for(const name of ['style.css','site.js'])await copyFile(`site/${name}`,`${out}/${name}`);
+for(const name of ['style.css','site.js','docs.css','playground.js'])await copyFile(`site/${name}`,`${out}/${name}`);
 await copyFile('build/engine.js',`${out}/engine.js`);
 await copyFile('LICENSE',`${out}/LICENSE.txt`);
 await cp('docs/screenshots',`${out}/screenshots`,{recursive:true});
 await writeFile(`${out}/Double.flow`,encode(fromProgram(double)));
+const kit={
+  'package.json':strToU8('{"private":true,"type":"module"}\n'),
+  'README.txt':strToU8(`Naffidh Engine | MIT
+Node.js 24+: node demo.mjs
+Try node grade.mjs, node tutor.mjs, node replay.mjs or node project.mjs.
+Browser: serve this directory over HTTP and open index.html.
+Keep LICENSE.txt with the engine when redistributing.
+https://nexus-scholar.github.io/naffidh/en/engine/
+دليل المحرّك بالعربية: https://nexus-scholar.github.io/naffidh/engine/
+`),
+};
+for(const file of ['engine.js','Double.flow','LICENSE.txt'])kit[file]=await readFile(`${out}/${file}`);
+for(const [file,source] of Object.entries(examples))kit[file]=strToU8(source+'\n');
+await writeFile(`${out}/naffidh-engine.zip`,zipSync(kit,{mtime:new Date(2026,0,1)}));
 
 // Record real engine states at build time so the first frame works without JS.
 const trace=run(double,[7]);
 if(trace.status!=='done'||trace.steps.length!==3)throw Error('Check the Double tutorial');
 const frames=[0,1,2,3].map(k=>frame(double,trace,k));
 for(const lang of ['ar','en']){
-  for(const section of ['','guide','developers']){
+  for(const section of ['','guide','developers','engine']){
     const path=(lang==='ar'?'':'en/')+(section?section+'/':'');
     const root='../'.repeat(path.split('/').length-1)||'./';
     await mkdir(`${out}/${path}`,{recursive:true});
