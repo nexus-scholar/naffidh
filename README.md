@@ -18,6 +18,8 @@
 
 **على حاسوب مشترك:** فعّل خيار «أستخدم جهازًا مشتركًا» قبل البدء، واحفظ نسخة من عملك بصيغة `.flow` قبل المغادرة.
 
+**على أندرويد:** [نزّل ملف APK الموقّع](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0-android.1/naffidh-0.1.0-android-arm64.apk) لهواتف ARM64 بنظام أندرويد 8 أو أحدث. إذا كنت تستخدم Naffidh Preview، فاحفظ مشاريعك بصيغة `.flow` وافتحها في التطبيق الجديد قبل حذف النسخة القديمة.
+
 **تنبيه:** مثبّت ويندوز التجريبي غير موقّع رقميًا. قد يعرض النظام تحذيرًا أو يمنع التثبيت. يمكنك استخدام النسخة المحمولة في المتصفح دون تثبيت.
 
 </div>
@@ -33,10 +35,13 @@
 | Edition | How to use it |
 | --- | --- |
 | [Portable ZIP](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0/naffidh-0.1.0-portable.zip) | Recommended for classrooms. Extract all files together and open `index.html` in a modern browser. No installation or internet connection needed. |
+| [Android ARM64 APK](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0-android.1/naffidh-0.1.0-android-arm64.apk) | Signed preview for Android 8+ with a current System WebView. Keep Play Protect enabled. [Android installation notes and checksum](https://github.com/nexus-scholar/naffidh/releases/tag/v0.1.0-android.1). |
 | [Windows x64](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0/naffidh-0.1.0-windows-x64-unsigned-setup.exe) | **Unsigned preview.** Windows may warn or block installation. Uses native file dialogs. Setup may need internet to install WebView2. |
 | [Ubuntu / Debian](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0/naffidh_0.1.0.preview1-1_all.deb) | Installs an Applications menu entry that opens the bundled offline editor in your default browser. Requires `xdg-utils`. |
 
-[Release notes](https://github.com/nexus-scholar/naffidh/releases/tag/v0.1.0) · [SHA-256 checksums](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0/SHA256SUMS)
+[Desktop and browser release](https://github.com/nexus-scholar/naffidh/releases/tag/v0.1.0) · [Desktop and browser checksums](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0/SHA256SUMS) · [Android checksum](https://github.com/nexus-scholar/naffidh/releases/download/v0.1.0-android.1/SHA256SUMS)
+
+On a phone, tap **⋯** for **Save a copy**. If your file manager labels a `.flow` file as binary, use **Open** inside Naffidh. The original **Naffidh Preview** test app has separate storage. Export your projects there and reopen them in **Naffidh** before removing the test app.
 
 ### Try it with a class
 

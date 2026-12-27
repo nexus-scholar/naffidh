@@ -1,0 +1,1 @@
+First Android preview. Includes flowchart and pseudocode editing, step-by-step execution, local projects, autosave and .flow file import and export.

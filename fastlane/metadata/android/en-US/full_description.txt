@@ -1,0 +1,9 @@
+What changes when a computer runs one instruction? Draw a flowchart or write pseudocode, enter a value and step through the program. Watch the highlighted instruction, memory cells and output. Go back a step to compare the results.
+
+• Start with one of 13 examples or create your own algorithm.
+• Explore conditions, loops, variables and expressions.
+• Open the trace table to revisit an earlier step.
+• Switch between Arabic and English while keeping algorithm notation left to right.
+• Save a .flow file and continue on another device.
+
+Naffidh works offline and requires no account. Projects are stored locally. Shared computer mode hides previous projects and stops new local saves. Export a copy before leaving a shared device.

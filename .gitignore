@@ -13,6 +13,7 @@ Thumbs.db
 *.pem
 *.jks
 *.keystore
+*.dpapi
 *.apk
 *.aab
 key.properties

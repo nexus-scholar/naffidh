@@ -8,6 +8,7 @@ import {launchChromium} from '../infrastructure/tests/browser-harness.mts';
 
 declare global {
   interface Window {
+    NaffidhDocuments:{onmessage:(event:MessageEvent<string>)=>void;postMessage:(message:string)=>void};
     testPhone:{
       back:()=>void;exit:boolean;cancel:boolean;corrupt:boolean;
       name:string;data:string;opened:number;closed:number;offset:number;
@@ -26,7 +27,9 @@ try{
       back:()=>{throw Error('Missing Back listener');},exit:false,cancel:false,corrupt:false,
       name:'',data:sessionStorage.getItem('copy')??'',opened:0,closed:0,offset:0,
     };
-    Object.assign(window,{__TAURI_INTERNALS__:{
+    Object.assign(window,{NaffidhDocuments:{
+      postMessage(message:string){if(message!=='ready')throw Error('Unexpected message');},
+    },__TAURI_INTERNALS__:{
       transformCallback:()=>1,
       async invoke(command:string,args:Record<string,any>,options?:{headers:{path:string}}){
         switch(command){
@@ -37,6 +40,7 @@ try{
           case 'plugin:app|exit':phone.exit=true;return;
           case 'plugin:app|remove_listener':return;
           case 'plugin:dialog|save':
+            if(args.options.filters[0].extensions[0]!=='application/vnd.nexusscholar.naffidh+json')throw Error('Unexpected MIME type');
             phone.name=args.options.defaultPath;
             return phone.cancel?null:uri;
           case 'plugin:dialog|open':return phone.cancel?null:uri;
@@ -112,6 +116,23 @@ try{
   await tap('[data-link=projects]');await tap('[data-open-project]');
   await page.waitForSelector('#code');
   assert.equal(await page.inputValue('#code'),draft);
+  const external=()=>page.evaluate(()=>window.NaffidhDocuments.onmessage(
+    new MessageEvent('message',{data:'content://com.android.providers.downloads.documents/document/814'})));
+  const refusal=page.waitForEvent('dialog');
+  const busy=external();
+  const warning=await refusal;
+  assert.match(warning.message(),/Save your work/);
+  await warning.accept();await busy;
+  assert.equal(await page.inputValue('#code'),draft);
+  await back();await page.waitForSelector('#home:not([hidden])');
+  page.once('dialog',dialog=>dialog.dismiss());
+  await external();
+  assert.equal(await page.evaluate(()=>window.testPhone.opened),0);
+  page.once('dialog',dialog=>dialog.accept());
+  await external();
+  await page.waitForSelector('#execute');
+  assert.equal(await page.evaluate(()=>window.testPhone.closed),1);
+  await page.waitForSelector('#session[data-state=sessionSaved]',{state:'attached'});
   await back();await page.waitForSelector('#home:not([hidden])');
   await tap('#shared-device');
   await tap('[data-link=new]');await tap('#ok');

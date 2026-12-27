@@ -76,21 +76,21 @@ The optional `.\tests\installer.ps1` registers a temporary per-user installation
 
 ## Android phone preview
 
-The `android-preview` branch builds **Naffidh Preview** (`io.github.nexusscholar.naffidhpreview`) separately from the public releases. The phone APK requires ARM64 Android 8.0 or newer and a current Android System WebView. The minimum OS version is an installation limit; testing on older phones is still needed.
+**Naffidh** uses the permanent Android ID `io.github.nexusscholar.naffidh`. The phone APK requires ARM64 Android 8.0 or newer and a current Android System WebView. The minimum OS version is an installation limit; testing on older phones is still needed.
 
 ### Test on a phone
 
-1. In [GitHub Actions](https://github.com/nexus-scholar/naffidh/actions), open a successful **Android preview** run and download `naffidh-android-arm64-test` while signed in. Extract the artifact ZIP. It contains the APK and `SHA256SUMS`. Artifacts expire after 14 days.
+1. Download the APK and `SHA256SUMS` from the [Android release](https://github.com/nexus-scholar/naffidh/releases/tag/v0.1.0-android.1). Check the [signer fingerprint](../SECURITY.md#android-release-signing).
 2. Compare the APK's SHA-256 hash with the manifest. Install only on a test phone where local APK installation is permitted. Use fictional projects during testing.
 3. Turn on airplane mode. Open the first example, run it, enter `٧` and step twice. Check that `14` appears. Rotate the phone and try the trace table. Back should close the table, then return to editing.
 4. In the **⋯** menu, choose **Save a copy**. Save `Double.flow` to Downloads. Go Home, open the file and run it again. Try the same file in the browser editor.
 5. Type an unfinished expression, allow autosave to finish, switch apps, then reopen the project from **My Projects**. With shared computer mode enabled, confirm that leaving an unsaved project requires confirmation.
 
-**Before replacing the test app, export any projects you want to keep.** Each Actions run signs with a disposable key. To install a build from a different run, uninstall the previous preview first. Uninstallation clears app-local projects. A public Android release will need a stable application ID and a securely backed-up signing key.
+**Moving from Naffidh Preview:** The former test app (`io.github.nexusscholar.naffidhpreview`) and Naffidh can coexist. Export your projects and check them in Naffidh before removing the test app. Uninstalling clears the app's local projects.
 
 ### Build and test
 
-`npm run test:android` needs Node.js 24 and Chrome. It loads the mobile bundle offline with simulated Tauri calls. The Actions workflow also builds an x86-64 debug APK for the Android emulator. The emulator APK stays on the runner.
+`npm run test:android` needs Node.js 24 and Chrome. It loads the mobile bundle offline with simulated Tauri calls. The Android workflow builds an x86-64 debug APK with a `.debug` suffix for the emulator. The ARM64 artifact is unsigned and aligned for 16 KB pages. Release signing is performed separately with Android Build Tools after verifying the source revision, package ID, permissions and artifact checksum. The private key stays outside Git and CI.
 
 For an optional local build, follow [Tauri's Android prerequisites](https://v2.tauri.app/start/prerequisites/#configure-for-mobile-targets). Use JDK 17, Android SDK 37, build tools 37.0.0, NDK 29.0.14206865 and a recent stable Rust toolchain. Set `JAVA_HOME`, `ANDROID_HOME` and `NDK_HOME` before running:
 
@@ -102,3 +102,5 @@ npm run android:apk
 ```
 
 The unsigned local output is under `src-tauri/gen/android/app/build/outputs/apk/`. The initialization script applies the icon, Activity and manifest settings to the generated project. Keep changes in `src-tauri/android/`, `src-tauri/tauri.android.conf.json` and `scripts/android-init.mts`; the generated files are ignored. The APK bundles the frontend and font subsets. Android's picker grants access to individual documents, which may have opaque `content://` URIs. Naffidh reads at most 500,001 bytes to enforce its 500,000-byte import limit, and checks exported content by reopening it.
+
+The preferred MIME type for `.flow` is `application/vnd.nexusscholar.naffidh+json`. Android can also offer Naffidh for binary documents whose content URI exposes a `.flow` path. From the home screen, confirm the request to read a project from another app. Providers that hide the filename or discard the MIME type may require **Open** inside Naffidh.
