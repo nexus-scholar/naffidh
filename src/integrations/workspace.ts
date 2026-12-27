@@ -363,7 +363,7 @@ export function startWorkspace(root:HTMLElement,display:WorkspaceDisplay,files?:
     if(id){e.preventDefault();command(id);}
   });
   return {
-    dirty,setView,layout,command,readFile,
+    dirty,setView,layout,command,readFile,openProject,
     back(){
       if(home())return false;
       // Going home keeps autosaved source drafts. The normal Home command

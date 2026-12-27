@@ -1,19 +1,18 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "identifier": "io.github.nexusscholar.naffidhpreview",
-  "productName": "Naffidh Preview",
+  "identifier": "io.github.nexusscholar.naffidh",
   "build": {
     "frontendDist": "../build/android",
     "beforeDevCommand": "npm run build:android",
     "beforeBuildCommand": "npm run build:android"
   },
   "app": {
-    "windows": [{ "title": "Naffidh Preview" }],
+    "windows": [{ "title": "Naffidh" }],
     "security": { "capabilities": ["android"] }
   },
   "bundle": {
     "resources": null,
     "icon": ["../build/mobile-icons/icon.png"],
-    "android": { "minSdkVersion": 26 }
+    "android": { "minSdkVersion": 26, "debugApplicationIdSuffix": ".debug" }
   }
 }

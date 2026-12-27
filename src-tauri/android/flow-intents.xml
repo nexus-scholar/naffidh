@@ -1,0 +1,13 @@
+<!-- Only accept documents that identify as Naffidh projects or explicitly
+     expose a .flow path. Most providers use opaque IDs; use Open for those. -->
+<intent-filter>
+    <action android:name="android.intent.action.VIEW"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <data android:scheme="content" android:mimeType="application/vnd.nexusscholar.naffidh+json"/>
+</intent-filter>
+<intent-filter>
+    <action android:name="android.intent.action.VIEW"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <data android:scheme="content" android:host="*" android:pathPattern=".*\\.flow"
+          android:mimeType="application/octet-stream"/>
+</intent-filter>

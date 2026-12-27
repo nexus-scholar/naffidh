@@ -22,19 +22,41 @@ async function readDocument(uri:string){
 
 const editor=mount({
   async open(){
-    // .flow has no standard Android MIME type. The editor validates the content.
+    // Some providers identify .flow as generic binary. Validate the content.
     const uri=await open({title:ui.openProject,multiple:false,directory:false});
     return uri?readDocument(uri):null;
   },
   async save(name,data){
     const uri=await save({title:ui.exportFile,defaultPath:name+'.flow',
-      filters:[{name:'Naffidh',extensions:['application/octet-stream']}]});
+      filters:[{name:'Naffidh',extensions:['application/vnd.nexusscholar.naffidh+json']}]});
     if(!uri)return false;
     await writeTextFile(uri,data);
     if(await readDocument(uri)!==data)throw Error('Verification failed');
     return true;
   },
 });
+
+// Confirm external requests before accessing a document. Never replace an
+// active draft, dialog or running project from an unsolicited Android intent.
+const documents=(window as Window & {NaffidhDocuments?:{
+  onmessage:(event:MessageEvent<string>)=>void;postMessage:(message:string)=>void;
+}}).NaffidhDocuments;
+if(documents){
+  const available=()=>document.querySelector('#home:not([hidden])')&&!document.querySelector('dialog[open]');
+  let opening=false;
+  documents.onmessage=async({data})=>{
+    if(opening||!data.startsWith('content://'))return;
+    if(!available()){window.alert(ui.openFromHome);return;}
+    if(!window.confirm(ui.confirmExternal))return;
+    opening=true;
+    try{
+      const raw=await readDocument(data);
+      if(available())editor.openProject(raw);
+    }catch{window.alert(ui.openFailed);}
+    finally{opening=false;}
+  };
+  documents.postMessage('ready');
+}
 
 const listener=onBackButtonPress(()=>{
   const dialog=document.querySelector('dialog[open]');

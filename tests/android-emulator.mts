@@ -5,7 +5,8 @@ import {globSync,mkdirSync,writeFileSync} from 'node:fs';
 import {_android} from 'playwright-core';
 
 assert.equal(process.env.GITHUB_ACTIONS,'true');
-const pkg='io.github.nexusscholar.naffidhpreview';
+const namespace='io.github.nexusscholar.naffidh';
+const pkg=namespace+'.debug';
 const apk=globSync('src-tauri/gen/android/app/build/outputs/apk/**/*-debug.apk');
 assert.equal(apk.length,1);
 const adb=(...args:string[])=>execFileSync('adb',['-e',...args],{timeout:45000,maxBuffer:10000000});
@@ -37,7 +38,7 @@ function tapDocumentControl(label:RegExp){
 }
 console.log(adb('install',apk[0]).toString());
 shell('settings','put','secure','show_ime_with_hard_keyboard','1');
-console.log(shell('am','start','-W','-n',`${pkg}/.MainActivity`));
+console.log(shell('am','start','-W','-n',`${pkg}/${namespace}.MainActivity`));
 const [device]=await _android.devices({omitDriverInstall:true});
 try{
   const view=await device.webView({pkg});
@@ -48,6 +49,13 @@ try{
   await page.waitForSelector('#home');
   assert.equal(await page.getAttribute('html','lang'),'ar');
   console.log('Android WebView',await page.evaluate(()=>navigator.userAgent));
+  assert(await page.evaluate(()=>'NaffidhDocuments' in window),`Missing document bridge at ${page.url()}`);
+  const handles=(mime:string,path:string)=>shell('cmd','package','query-activities','--brief',
+    '-a','android.intent.action.VIEW','-d','content://example.test/'+path,'-t',mime).includes(pkg+'/');
+  assert(handles('application/vnd.nexusscholar.naffidh+json','42'));
+  assert(handles('application/octet-stream','Double.flow'));
+  assert(!handles('application/octet-stream','unrelated.bin'));
+  console.log('Android document associations passed');
   capture('home');
   await page.click('[data-link=examples]');
   await page.waitForSelector('dialog[open]');
