@@ -14,24 +14,26 @@ assert.equal(shell('getprop','ro.kernel.qemu'),'1');
 mkdirSync('build/qa/android',{recursive:true});
 const capture=(name:string)=>writeFileSync(`build/qa/android/${name}.png`,adb('exec-out','screencap','-p'));
 const back=()=>shell('input','keyevent','KEYCODE_BACK');
-function documentNodes(){
-  // ADB shells may have no controlling terminal. Write the hierarchy to a
-  // real file and select by accessible text, as picker IDs vary by image.
-  const path='/data/local/tmp/naffidh-picker.xml';
-  shell('rm','-f',path);
-  shell('uiautomator','dump',path);
-  const xml=shell('cat',path);
-  return xml.match(/<node\b[^>]*>/g)??[];
-}
 function tapDocumentControl(label:RegExp){
-  // The first layout can precede the keyboard opening, moving Save upwards.
-  documentNodes();
-  const nodes=documentNodes();
-  const control=nodes.find(n=>label.test(n)&&n.includes('enabled="true"'));
-  const box=control?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
-  assert(box,`Missing ${label}: ${nodes.map(n=>n.match(/text="([^"]+)"/)?.[1]).filter(Boolean).join(', ')}`);
-  console.log('Picker target:',control);
-  shell('input','tap',String((Number(box[1])+Number(box[3]))>>1),String((Number(box[2])+Number(box[4]))>>1));
+  // DocumentsUI can briefly have no accessibility root during the Activity
+  // transition. Require two matching layouts before tapping the control.
+  const path='/data/local/tmp/naffidh-picker.xml';
+  let previous='',xml='';
+  for(let attempt=0;attempt<6;attempt++){
+    shell('rm','-f',path);
+    shell('uiautomator','dump',path);
+    xml=shell(`if test -s ${path}; then cat ${path}; fi`);
+    const nodes=xml.match(/<node\b[^>]*>/g)??[];
+    const control=nodes.find(n=>label.test(n)&&n.includes('enabled="true"')&&n.includes('documentsui'));
+    const box=control?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+    if(box&&box[0]===previous){
+      console.log('Picker target:',control);
+      shell('input','tap',String((Number(box[1])+Number(box[3]))>>1),String((Number(box[2])+Number(box[4]))>>1));
+      return;
+    }
+    previous=box?.[0]??'';
+  }
+  assert.fail(`Missing ${label}: ${xml.match(/text="[^"]+"/g)?.join(', ')}`);
 }
 console.log(adb('install',apk[0]).toString());
 shell('settings','put','secure','show_ime_with_hard_keyboard','1');
@@ -74,12 +76,7 @@ try{
     }).observe(notice,{childList:true,characterData:true,subtree:true});
   });
   await tool('save');
-  const saveButton=/text="save"/i;
-  tapDocumentControl(saveButton);
-  if(documentNodes().some(n=>saveButton.test(n)&&n.includes('documentsui'))){
-    capture('picker');
-    tapDocumentControl(saveButton);
-  }
+  tapDocumentControl(/text="save"/i);
   await page.waitForSelector('#notice[data-last-message="File saved and verified."]',{state:'attached'});
   assert.match(shell('ls','/sdcard/Download'),/Double\.flow/);
   console.log('Android document picker, export and read-back passed');
