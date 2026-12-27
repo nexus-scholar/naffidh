@@ -17,6 +17,7 @@
     }
   },
   "scripts": {
+    "tauri": "tauri",
     "windows": "tauri build --bundles nsis",
     "windows:offline": "tauri build --bundles nsis --config src-tauri/offline.json",
     "windows:dev": "tauri dev",
@@ -30,6 +31,7 @@
     "test:browser": "node tests/workspace.mts && node tests/editor-tools.mts && node tests/view-transitions.mts && node tests/pseudocode.mts && node tests/code-assist.mts && node tests/source-playback.mts && node tests/execution-panels.mts && node tests/typed-dialogs.mts && node tests/dialog-focus.mts && node tests/branches.mts && node tests/loop-studio.mts && node tests/studio-layout.mts && node tests/diagram-interactions.mts && node tests/beginner-stress.mts && node tests/reliability.mts && node tests/recovery.mts && node tests/projects.mts",
     "test:localization": "node tests/localization.mts",
     "test:windows": "node tests/windows.mts",
+    "test:android": "node scripts/build.mts --android && node tests/android.mts",
     "test:layout": "node tests/release-layout.mts",
     "test:archives": "node tests/release-preview.mts",
     "stage:windows": "node scripts/stage-windows.mts",

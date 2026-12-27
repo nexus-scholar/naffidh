@@ -6,7 +6,7 @@ import {dirname,resolve} from 'node:path';
 
 const root=resolve(import.meta.dirname,'..');
 const android=process.argv.includes('--android');
-const target=android?'aarch64-linux-android':process.env.TAURI_ENV_TARGET_TRIPLE||
+const target=android?(process.env.ANDROID_RUST_TARGET||'aarch64-linux-android'):process.env.TAURI_ENV_TARGET_TRIPLE||
   execFileSync('rustc',['-vV'],{encoding:'utf8'}).match(/^host: (.+)$/m)?.[1].trim();
 if(!target||(!android&&!target.includes('windows')))throw Error('Run this task with a Windows Rust target');
 type Crate={name:string;version:string;license:string;source:string|null;manifest_path:string};

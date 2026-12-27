@@ -36,7 +36,7 @@ const editor=mount({
   },
 });
 
-void onBackButtonPress(()=>{
+const listener=onBackButtonPress(()=>{
   const dialog=document.querySelector('dialog[open]');
   if(dialog){
     dialog.dispatchEvent(new Event('cancel',{cancelable:true}));
@@ -44,3 +44,5 @@ void onBackButtonPress(()=>{
     void exit(0);
   }
 });
+// Returning Home reloads the document while Android keeps its Activity alive.
+window.addEventListener('pagehide',()=>void listener.then(handle=>handle.unregister()),{once:true});
