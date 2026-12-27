@@ -73,3 +73,32 @@ For the combined release, package on Linux first and stage Windows last. `dist/v
 `npm run test:windows` starts the executable with a disposable WebView2 profile and a temporary loopback debugging port. `--dialogs` operates the app's native file pickers on an interactive desktop. The GNU executable requires its adjacent `WebView2Loader.dll`.
 
 The optional `.\tests\installer.ps1` registers a temporary per-user installation, compares the installed files, runs the native checks and uninstalls the application. Run it on a test machine with WebView2, the staged build and no installed copy of Naffidh. It is intended for this unsigned NSIS preview.
+
+## Android phone preview
+
+The `android-preview` branch builds **Naffidh Preview** (`io.github.nexusscholar.naffidhpreview`) separately from the public releases. The phone APK requires ARM64 Android 8.0 or newer and a current Android System WebView. The minimum OS version is an installation limit; testing on older phones is still needed.
+
+### Test on a phone
+
+1. In [GitHub Actions](https://github.com/nexus-scholar/naffidh/actions), open a successful **Android preview** run and download `naffidh-android-arm64-test` while signed in. Extract the artifact ZIP. It contains the APK and `SHA256SUMS`. Artifacts expire after 14 days.
+2. Compare the APK's SHA-256 hash with the manifest. Install only on a test phone where local APK installation is permitted. Use fictional projects during testing.
+3. Turn on airplane mode. Open the first example, run it, enter `٧` and step twice. Check that `14` appears. Rotate the phone and try the trace table. Back should close the table, then return to editing.
+4. In the **⋯** menu, choose **Save a copy**. Save `Double.flow` to Downloads. Go Home, open the file and run it again. Try the same file in the browser editor.
+5. Type an unfinished expression, allow autosave to finish, switch apps, then reopen the project from **My Projects**. With shared computer mode enabled, confirm that leaving an unsaved project requires confirmation.
+
+**Before replacing the test app, export any projects you want to keep.** Each Actions run signs with a disposable key. To install a build from a different run, uninstall the previous preview first. Uninstallation clears app-local projects. A public Android release will need a stable application ID and a securely backed-up signing key.
+
+### Build and test
+
+`npm run test:android` needs Node.js 24 and Chrome. It loads the mobile bundle offline with simulated Tauri calls. The Actions workflow also builds an x86-64 debug APK for the Android emulator. The emulator APK stays on the runner.
+
+For an optional local build, follow [Tauri's Android prerequisites](https://v2.tauri.app/start/prerequisites/#configure-for-mobile-targets). Use JDK 17, Android SDK 37, build tools 37.0.0, NDK 29.0.14206865 and a recent stable Rust toolchain. Set `JAVA_HOME`, `ANDROID_HOME` and `NDK_HOME` before running:
+
+```sh
+npm ci
+rustup target add aarch64-linux-android
+npm run android:init
+npm run android:apk
+```
+
+The unsigned local output is under `src-tauri/gen/android/app/build/outputs/apk/`. The initialization script applies the icon, Activity and manifest settings to the generated project. Keep changes in `src-tauri/android/`, `src-tauri/tauri.android.conf.json` and `scripts/android-init.mts`; the generated files are ignored. The APK bundles the frontend and font subsets. Android's picker grants access to individual documents, which may have opaque `content://` URIs. Naffidh reads at most 500,001 bytes to enforce its 500,000-byte import limit, and checks exported content by reopening it.
