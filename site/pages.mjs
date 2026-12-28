@@ -40,7 +40,13 @@ ${['developers','engine'].includes(section)?`<link rel="stylesheet" href="${root
 <a class="git" href="${repo}" dir="ltr" aria-label="GitHub">${icon('github')}<span>GitHub</span></a>
 <button class="toggle" aria-label="${t('القائمة','Menu')}" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div>
 </div></header><main id="main">${body}</main>
-<footer><div class="wrap">${logo}<a href="${repo}">nexus-scholar</a><a href="${repo}/blob/main/LICENSE">${t('رخصة','License')} MIT</a><a href="${repo}/issues">${t('أبلغ عن مشكلة','Report an issue')}</a><a href="${repo}/blob/main/SECURITY.md">${t('الأمان','Security')}</a></div></footer></body></html>`;
+<footer>
+<div class="wrap author">
+  <span>${t('من تطوير معاذ بخوش','Created by Mouadh Bekhouche')}</span>
+  <a href="https://mouadh.info/${ar?'ar/':''}">${t('أعمالي','Portfolio')}</a>
+  <a href="https://mouadh.info/cv/" hreflang="en">${t('السيرة الذاتية','CV')}</a>
+</div>
+<div class="wrap">${logo}<a href="${repo}">nexus-scholar</a><a href="${repo}/blob/main/LICENSE">${t('رخصة','License')} MIT</a><a href="${repo}/issues">${t('أبلغ عن مشكلة','Report an issue')}</a><a href="${repo}/blob/main/SECURITY.md">${t('الأمان','Security')}</a></div></footer></body></html>`;
 }
 
 function demo({t,ar,frames},start=2){

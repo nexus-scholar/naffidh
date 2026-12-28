@@ -140,6 +140,8 @@ article:nth-child(3n) .tile{background:#cfdeff}
 .dark .button{background:var(--gold);color:var(--ink)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{padding-block:34px}
+footer .author{justify-content:center;padding-block:24px 0;gap:8px 22px;font-size:16px}
+footer .author a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 footer .brand{margin-inline-end:auto}
 /* Guides */
 .lesson h1,.docs h1{font-size:clamp(38px,4.3vw,60px);margin:12px 0 30px}

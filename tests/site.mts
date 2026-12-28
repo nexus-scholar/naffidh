@@ -143,7 +143,10 @@ try{
   await sample.click('button');
   assert.equal(await sample.textContent('output'),'-10');
   await sample.close();
+  const authorLinks=['https://mouadh.info/','https://mouadh.info/ar/','https://mouadh.info/cv/'];
+  for(const url of authorLinks)assert([...links].includes(url),url);
   for(const href of links){
+    if(authorLinks.includes(href))continue;
     if(href.startsWith('https://github.com/nexus-scholar/naffidh'))continue;
     assert(href.startsWith(base),href);
     const response=await fetch(href);

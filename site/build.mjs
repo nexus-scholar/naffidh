@@ -23,8 +23,8 @@ Node.js 24+: node demo.mjs
 Try node grade.mjs, node tutor.mjs, node replay.mjs or node project.mjs.
 Browser: serve this directory over HTTP and open index.html.
 Keep LICENSE.txt with the engine when redistributing.
-https://nexus-scholar.github.io/naffidh/en/engine/
-دليل المحرّك بالعربية: https://nexus-scholar.github.io/naffidh/engine/
+https://naffidh.mouadh.info/en/engine/
+دليل المحرّك بالعربية: https://naffidh.mouadh.info/engine/
 `),
 };
 for(const file of ['engine.js','Double.flow','LICENSE.txt'])kit[file]=await readFile(`${out}/${file}`);

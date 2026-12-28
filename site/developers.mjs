@@ -22,7 +22,7 @@ export function chapters(t,sections){
 export function developers(ctx){
   const {t,repo,home,root,studio,mark}=ctx;
   const code=(label,text)=>snippet(ctx,label,text);
-  const url='https://nexus-scholar.github.io/naffidh/studio/';
+  const url='https://naffidh.mouadh.info/studio/';
   const routes=[
     ['book','#web',t('أُعدّ درسًا','I’m building a lesson'),t('اعرض الاستوديو بجانب السؤال ودع الطالب يسلّم حلّه في ملفّ واحد.','Put the studio beside a prompt and collect the student’s work as a single file.'),t('تضمين الاستوديو','Embed the studio')],
     ['code',home+'engine/',t('أطوّر أداة تعليمية','I’m building a learning tool'),t('صمّم واجهتك، ودع المحرّك ينفّذ الخوارزمية ويعرض لك قيم المتغيّرات في كلّ خطوة.','Design your own interface. The engine runs pseudocode and gives you the values at every step.'),t('تجربة المحرّك','Explore the engine')],
@@ -43,7 +43,7 @@ export function developers(ctx){
   src="${url}"
   style="width:100%;height:85vh;border:0"
   loading="lazy"></iframe>`)}
-      <p class="note">${t('جرّب الصفحة بحساب طالب. إذا ظهر الإطار فارغًا، فتأكّد من أن سياسة','Test with a student account. If the frame is blank, check that your page’s')} <code>frame-src</code> ${t('تسمح بتحميل المحتوى من النطاق','policy permits')} <code>https://nexus-scholar.github.io</code>. ${t('لا يرسل الاستوديو علامة الطالب أو مشروعه إلى الصفحة عبر','The studio has no grading or project exchange API over')} <code>postMessage</code>.</p>
+      <p class="note">${t('جرّب الصفحة بحساب طالب. إذا ظهر الإطار فارغًا، فتأكّد من أن سياسة','Test with a student account. If the frame is blank, check that your page’s')} <code>frame-src</code> ${t('تسمح بتحميل المحتوى من النطاق','policy permits')} <code>https://naffidh.mouadh.info</code>. ${t('لا يرسل الاستوديو علامة الطالب أو مشروعه إلى الصفحة عبر','The studio has no grading or project exchange API over')} <code>postMessage</code>.</p>
       ${studio}`],
     ['files',t('وزّع تمرينًا واجمع الحلول','Distribute and collect an assignment'),`
       <p>${t('تتبادل أنت والطالب المشروع في ملفّ <bdi>.flow</bdi> يضمّ التعليمات والتعريفات دون سجلّ التنفيذ. لذلك اذكر في نصّ التمرين القيم التي ستُدخلها عند اختبار الحلّ.','A <code>.flow</code> file carries the algorithm and declarations between the course and the editor. It carries no execution history. Include the inputs you’ll use for review in the assignment itself.')}</p>
