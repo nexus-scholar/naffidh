@@ -36,14 +36,14 @@ function execute(){
     let inputs;
     try{inputs=JSON.parse(el('inputs').value);}catch{/* Explain the expected shape below. */}
     if(!Array.isArray(inputs)||inputs.some(v=>!['string','number','boolean'].includes(typeof v))){
-      clear('JSON',t('أدخل مصفوفة أرقام أو نصوص أو قيم منطقية مثل [3, 9].','Use a JSON array of numbers, strings or booleans such as [3, 9].'));
+      clear('JSON',t('أدخل القيم في مصفوفة مثل [3, 9]. يمكنك استخدام أعداد أو نصوص أو قيم منطقية.','Use a JSON array of numbers, strings or booleans such as [3, 9].'));
       return;
     }
     const trace=run(result.program,inputs);
     const messages={
       done:'',
-      waiting:t('أضف المدخل التالي إلى المصفوفة وأعِد التشغيل.','Add another value to the input array and run again.'),
-      limited:t('بلغ التنفيذ حدّ 1000 حدث. راجع شرط الحلقة.','Reached 1,000 events. Check the loop condition.'),
+      waiting:t('يحتاج البرنامج إلى قيمة أخرى. أضفها إلى المصفوفة ثم أعد التشغيل.','Add another value to the input array and run again.'),
+      limited:t('توقّف التنفيذ بعد 1000 حدث. راجع شرط الحلقة.','Reached 1,000 events. Check the loop condition.'),
       error:t('تحقّق من أنواع المدخلات والعملية الحسابية.','Check the input types and arithmetic.'),
     };
     clear(trace.status,trace.status==='done'?'':`${trace.code} · ${messages[trace.status]}`);
