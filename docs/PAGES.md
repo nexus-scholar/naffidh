@@ -1,6 +1,6 @@
 # Publishing the Naffidh website
 
-The [Arabic homepage](https://nexus-scholar.github.io/naffidh/) and [English homepage](https://nexus-scholar.github.io/naffidh/en/) share one [editor](https://nexus-scholar.github.io/naffidh/studio/). Keep `/naffidh/studio/` stable. Opening another path, even `studio/index.html`, can change which local projects are visible. Export `.flow` backups before a move.
+The [Arabic homepage](https://naffidh.mouadh.info/) and [English homepage](https://naffidh.mouadh.info/en/) share one [editor](https://naffidh.mouadh.info/studio/). Keep `/studio/` stable. Opening another path, even `studio/index.html`, can change which local projects are visible. Export `.flow` backups before a move.
 
 ## GitHub Pages setup
 
