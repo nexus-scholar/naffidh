@@ -36,6 +36,22 @@ const browser=await launchChromium(chromium);
 const server=spawn(process.execPath,['site/preview.mjs'],{env:{...process.env,SITE_PORT:'0'}});
 try{
   const base=String((await once(server.stdout,'data'))[0]).trim();
+  for(const [slug,name] of [['introduction','Speed'],['flowcharts','GradeTest']]){
+    const lesson=await browser.newPage();
+    lesson.setDefaultTimeout(10000);
+    await lesson.goto(base+'learn/'+slug+'/');
+    await lesson.waitForSelector('#position:not(:empty)');
+    const first=await lesson.textContent('#position');
+    await lesson.click('#next');
+    await lesson.waitForFunction(value=>document.querySelector('#position')?.textContent!==value,first);
+    const [studio]=await Promise.all([
+      lesson.waitForEvent('popup'),lesson.click('#studio-task [data-studio]')
+    ]);
+    await studio.waitForSelector('#execute',{timeout:10000});
+    assert((await studio.innerText('body')).includes(name),name);
+    await studio.close();
+    await lesson.close();
+  }
   const errors:string[]=[];
   const links=new Set<string>();
   for(const lang of ['ar','en']){

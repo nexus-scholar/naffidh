@@ -43,3 +43,21 @@ for(const lang of ['ar','en']){
     await writeFile(`${out}/${path}index.html`,render({lang,section,root,frames}));
   }
 }
+
+import {lesson} from './lesson/page.mjs';
+import {page as flowcharts} from './lesson/flowcharts/page.mjs';
+
+await cp('site/lesson/assets',out+'/learn',{recursive:true});
+let studioPage=await readFile(out+'/studio/index.html','utf8');
+for(const [slug,lessonContent,key,file] of [
+  ['introduction',lesson,'speed','Speed'],
+  ['flowcharts',flowcharts,'grade','GradeTest']
+]){
+  const dir=out+'/learn/'+slug;
+  await writeFile(dir+'/index.html',render({lang:'ar',section:'learn/'+slug,root:'../../',frames,lessonContent}));
+  const raw=await readFile(dir+'/'+file+'.flow','utf8');
+  const exercise=raw.replaceAll('&','&amp;').replaceAll('<','&lt;');
+  studioPage=studioPage.replace('<main id="workspace">',()=>
+    '<template id="lesson-'+key+'">'+exercise+'</template><main id="workspace">');
+}
+await writeFile(out+'/studio/index.html',studioPage);

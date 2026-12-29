@@ -1,0 +1,30 @@
+html,body,main.projector{background:transparent!important}
+main.projector .lesson>header,main.projector nav.studio-controls{display:none!important}
+html body main.projector{--dock:0px;height:100dvh}
+main.projector>.lesson{width:94%;padding:12px 0;min-height:100dvh}
+main.projector .lesson>section{font-family:Cairo,sans-serif}
+#title{font:850 clamp(20px,2.75vw,35px)/1.6 Cairo,sans-serif;margin-bottom:14px}
+#board .diagram{background:#f7faf4;border:1px solid #c4dacc;max-height:72vh}
+#board .selected,#board .taken{transform-box:fill-box;transform-origin:center}
+#board .notes table{background:#fffefa}
+#board .notes th,#board .notes td{border-color:#c5dace}
+#trial button{border-radius:9px;background:#103d38;color:white;border:0;padding:6px 11px}
+#trial input{background:white;border:1px solid #087464;border-radius:8px;text-align:center}
+#panel{border-radius:5px}
+#caption{color:#416560;text-align:center}
+.still *{animation:none!important;transition:none!important}
+@media(max-width:760px){
+ #board .diagram{max-width:400px;max-height:310px}
+ #board .notes{font-size:16px}
+ #title{font-size:19px}
+ .lesson section .experiment{font-size:16px}
+ .experiment figure{margin-bottom:0}
+ #caption{font-size:15px}
+}
+@media(max-width:760px){
+ body:is([data-step=inspect],[data-step=repair],[data-step=fixed]) #screen-hint{display:none}
+ .experiment #writes{font-size:15px}
+ #board .notes:has(table + .studio-state) :is(th,td){padding:.16em}
+}
+#board .notes tr[data-test]{background:#ffdf94;font-weight:850}
+#board .notes tr[data-test] td{border-color:#d5aa55}

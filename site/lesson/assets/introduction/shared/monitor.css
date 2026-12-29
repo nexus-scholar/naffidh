@@ -1,0 +1,189 @@
+/* Flow & Algo Studio, content/panels.css. Selectors scoped to the projector.
+MIT License
+
+Copyright (c) 2026 nexus-scholar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/* Memory: a register of named cells. Order and location stay stable on Step. */
+.studio-memory > h2 {
+  display:flex; align-items:center; gap:9px; margin:4px 0 0; font-weight:800;
+}
+.studio-memory > h2::before {
+  content:''; box-sizing:border-box; width:18px; height:14px;
+  border:2px solid #235e52; border-radius:3px;
+  background:repeating-linear-gradient(90deg,#235e52 0 2px,transparent 2px 4px) center/10px 6px no-repeat;
+}
+.studio-cells {
+  position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px; padding:10px; margin:0 0 6px; flex:none;
+  background:#e8efe7; border:1px solid #cad9ce; border-radius:12px;
+  max-height:clamp(114px,22dvh,250px); overflow:auto; scrollbar-width:thin;
+}
+.studio-cells>small { grid-column:1/-1 }
+.studio-cells .cell {
+  position:relative; align-self:stretch; min-width:0; padding:0 8px 7px;
+  border:1px solid #a9c2b2; border-radius:7px; background:#fffefa;
+  box-shadow:0 2px 0 #0f453b15; color:#133f37; direction:ltr;
+}
+.studio-cells .cell::before,.studio-cells .cell::after {
+  content:''; position:absolute; width:4px; height:25px; top:50%; transform:translateY(-50%);
+  background:repeating-linear-gradient(#85a797 0 4px,transparent 4px 7px);
+}
+.studio-cells .cell::before { right:100% }
+.studio-cells .cell::after { left:100% }
+.studio-cells .cell-label {
+  display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:2px 5px;
+  padding-block:6px 5px; font:700 16px/1.3 Consolas,monospace; border-bottom:1px solid #dce6dd;
+}
+.studio-cells .cell-label bdi { overflow-wrap:anywhere; max-width:100% }
+.studio-cells .cell-label small { font:700 11px/1.4 Cairo,sans-serif; color:#476358 }
+.studio-cells .cell-value {
+  display:grid; place-items:center; position:relative; padding:6px 0 0;
+  font:700 21px/1.3 Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere;
+}
+.studio-cells .cell-value bdi { min-width:0; max-width:100%; unicode-bidi:isolate }
+.studio-cells .cell.constant { border-style:dashed; background:#f5f7f3 }
+.studio-cells .cell.changed { background:#fff0cc; border-color:#b47c20; box-shadow:0 0 0 1px #b47c20 }
+.studio-cells .cell.changed .cell-label { border-color:#e3c488 }
+.studio-cells .change-marker { color:#895816; font:700 14px/1 sans-serif; position:absolute; inset:10px auto auto 0 }
+.studio-cells .cell.changed .cell-value { padding-inline:12px }
+
+/* The screen is output-only: the bezel, status light and caption stay outside
+   the program's four lines. No synthetic prompt or line numbers in the data. */
+.studio-monitor {
+  --line-height:23px;
+  flex:none; border:1px solid #0a2f2c; border-radius:12px; padding:0 7px 7px;
+  background:#193f3c; box-shadow:0 2px 0 #123a3217; overflow:hidden;
+}
+.studio-monitor h2 {
+  display:flex; align-items:center; gap:7px; height:32px; padding:0 5px;
+  margin:0; color:#f6f3e8; font:700 13px/1.6 Cairo,sans-serif;
+}
+.studio-monitor h2::before {
+  content:''; width:14px; height:9px; border:1.5px solid currentColor; border-radius:2px;
+  box-shadow:0 4px 0 -3px currentColor;
+}
+.studio-monitor h2::after {
+  content:''; margin-inline-start:auto; width:7px; height:7px;
+  border-radius:50%; background:#8aaea6;
+}
+.studio-monitor.writing h2::after { background:#89f4bb; box-shadow:0 0 6px #55e294a8 }
+.studio-monitor output {
+  display:block; position:static; padding:0 10px; margin:0;
+  height:calc(4 * var(--line-height) + 16px); min-height:0; max-height:none;
+  background:#082622; color:#b0ffd6; border:solid #082622; border-width:8px 1px;
+  border-radius:7px; box-shadow:0 0 0 1px #426058;
+  font:700 17px/var(--line-height) Consolas,monospace; scrollbar-width:thin;
+  white-space:pre-wrap; overflow:auto; overflow-wrap:anywhere; unicode-bidi:plaintext;
+}
+.studio-monitor.writing { border-color:#27815f }
+
+/* The lesson shows up to two printed lines. Scale the Studio bezel for projection. */
+main.projector .studio-monitor {
+  --line-height:1.55em;
+  border-radius:.58em;
+  padding:0 .36em .36em;
+  width:100%;
+  margin:0;
+  font-size:inherit;
+}
+main.projector .studio-monitor h2 {
+  font-size:min(.86em,9.3cqi);
+  white-space:nowrap;
+  padding-inline:.32em;
+  height:2.3em;
+  gap:.45em;
+}
+main.projector .studio-monitor h2::before { width:1em; height:.66em; }
+main.projector .studio-monitor h2::after { width:.43em; height:.43em; }
+main.projector .studio-monitor output {
+  height:calc(var(--lines, 2) * var(--line-height) + 16px);
+  padding-inline:.8em;
+  font-size:1.24em;
+  text-align:left;
+  white-space:pre;
+}
+
+/* Keep the rack readable when projected alongside the blackboard or a chart. */
+.studio-memory, .studio-monitor { min-width:0; }
+.studio-state {
+  display:grid;
+  gap:.6em .9em;
+  align-items:center;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+}
+.studio-state:has(> .studio-memory):has(> .studio-monitor) {
+  grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+}
+.studio-action { grid-column:1/-1; font-weight:750; line-height:1.7; }
+.studio-action bdi { color:#764605; font:bold 1em/1.5 Consolas,monospace; }
+main.projector .studio-memory > h2 {
+  font-size:.88em;
+  line-height:1.65;
+  margin:0 0 .25em;
+  color:#103e3a;
+}
+.studio-cells {
+  direction:ltr;
+  grid-template-columns:repeat(var(--count),minmax(0,1fr));
+  margin:0;
+  padding:.42em;
+  gap:.48em;
+  max-height:none;
+  overflow:visible;
+}
+.studio-cells .cell { padding:0 .3em .15em; }
+.studio-cells .cell-label { font-size:1em; padding-block:.12em; }
+.studio-cells .cell-label small { font-size:max(11px,.57em); }
+.studio-cells .cell-value { font-size:1.1em; padding-top:.14em; }
+.studio-cells .cell bdi { font:inherit; color:inherit; }
+.studio-cells .cell-value bdi { white-space:nowrap; overflow:auto; scrollbar-width:thin; }
+.studio-cells .change-marker { font-size:.62em; top:50%; transform:translateY(-40%); }
+.studio-cells .cell.changed .cell-value { padding-inline:.53em; }
+main.projector .studio-monitor { display:block; container-type:inline-size; min-height:0; }
+main.projector .studio-monitor output { display:block; min-width:0; width:100%; }
+@media(max-width:720px) {
+  .studio-state:has(> .studio-memory):has(> .studio-monitor) { grid-template-columns:minmax(0,1fr); }
+  .studio-cells { grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr)); }
+}
+
+/* Reserve the star and bezel first, then size the digits to the available
+   width. Consolas advances by .55em, with room here for a monospace fallback. */
+@media screen and (min-width:960px) {
+  main.projector .studio-cells .cell-value {
+    container-type:inline-size;
+    font-size:1.32em;
+  }
+  main.projector .studio-cells .cell-value bdi {
+    font-size:min(1em, calc(163cqi / var(--columns)));
+  }
+  main.projector .studio-cells .cell-label small { font-size:max(13px,.64em); }
+  main.projector .studio-monitor output {
+    padding-inline:.55em;
+    font-size:min(1.48em, calc(99cqi / (1.1 + .61 * var(--columns))));
+  }
+  main.projector .studio-monitor output.arabic-output {
+    --line-height:2.15em;
+    font-family:var(--projector-font);
+    font-size:min(1.18em, calc(98cqi / (1.1 + .61 * var(--columns))));
+    text-align:right;
+  }
+}

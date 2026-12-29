@@ -1,0 +1,49 @@
+{
+  "format": "flow-algo",
+  "version": 2,
+  "project": {
+    "name": "Speed",
+    "names": [
+      "D",
+      "T",
+      "V"
+    ],
+    "declarations": [
+      {
+        "type": "REAL"
+      },
+      {
+        "type": "REAL"
+      },
+      {
+        "type": "REAL"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "read",
+        "target": "D",
+        "expression": ""
+      },
+      {
+        "id": "b2",
+        "kind": "read",
+        "target": "T",
+        "expression": ""
+      },
+      {
+        "id": "b3",
+        "kind": "assign",
+        "target": "V",
+        "expression": "D / T"
+      },
+      {
+        "id": "b4",
+        "kind": "write",
+        "target": "",
+        "expression": "V"
+      }
+    ]
+  }
+}

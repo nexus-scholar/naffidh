@@ -1,0 +1,63 @@
+/* The website owns the frame, prompts and controls. The original player
+   handles motion and execution, including RTL keyboard navigation. */
+html,body,main.projector{background:transparent!important}
+main.projector .lesson>header,main.projector nav.studio-controls{display:none!important}
+main.projector>.lesson{width:94%;padding:12px 0;min-height:100dvh}
+main.projector .lesson{font-family:Cairo,sans-serif}
+#scene #heading{font:850 clamp(20px,3vw,27px)/1.6 Cairo,sans-serif;margin:0 0 12px}
+#scene .apparatus__bench{background:none;box-shadow:none;border:0;padding-inline:0}
+#scene .apparatus__core{border-radius:17px;background:#103d38;box-shadow:0 5px 0 #092f2b}
+#scene .apparatus__socket{border:2px solid #11534b;background:white;border-radius:12px;box-shadow:0 4px 0 #c3ded4}
+#scene .apparatus{--ap-light-brass:#ffd16c;--ap-brass:#997023}
+#record:empty,#retry[hidden],.prediction-task{display:none!important}
+#record:not(:empty){min-height:0;margin-top:15px}
+#record table{background:#fffefa}
+#record b{font-size:18px}
+#scene #retry{background:white;border-color:#90b7ab;font-size:16px}
+@media(min-width:761px){
+ #scene .apparatus{height:166px}
+ #scene .apparatus__port--input{height:60px}
+ #scene .apparatus__bench{grid-template-columns:1fr 10% 2fr 10% 1fr}
+ #scene .apparatus__socket{font-size:32px}
+}
+
+#scene .apparatus__port--output{height:auto;min-height:90px;overflow:visible}
+#scene .apparatus .studio-monitor output{font-size:21px;line-height:1.5;height:52px}
+#scene .apparatus .studio-monitor h2{font-size:clamp(13px,9cqi,16px)}
+#scene .apparatus:has(.studio-memory),#scene .apparatus:has(.studio-memory) :is(.apparatus__bench,.apparatus__core,.apparatus__interior){height:auto}
+@media(max-width:720px){
+ #scene .apparatus__bench{grid-template-rows:auto 20px auto 20px auto}
+}
+/* The web controls live outside this document, so no projector dock is reserved. */
+html body main.projector{--dock:0px;height:100dvh}
+/* Self-guided activities use the same paper, focus and selection colors as Studio. */
+#definition h1,.analysis-scene h2,.chart-header h1{font-family:Cairo,sans-serif;line-height:1.55}
+#definition aside[hidden],.chart-kicker,.chart-header:has(+.chart-columns .chart-state){display:none!important}
+#board .analysis-scene,#board .chart-scene{--analysis-rule:#c5dace;--chart-panel-paper:#fffefa;--analysis-brass:#dba638}
+#board .analysis-options li{display:block;border:0;padding:0;background:none}
+.analysis-options button,.chart-instructions button{
+  cursor:pointer;color:inherit;font:inherit;text-align:start;background:none;width:100%;border:0;padding:0
+}
+.analysis-options button{
+  display:grid;grid-template-columns:1.7em 1fr;gap:.5em;align-items:start;
+  background:white;border:1px solid #b6d1c4;border-radius:12px;padding:.55em;height:100%;
+}
+.analysis-options button:hover,.chart-instructions li:hover{background:#e6f4ea}
+.analysis-options button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #087464;background:#e8f6ed}
+#board button:focus-visible{outline:3px solid #b27300;outline-offset:1px}
+#board .reason:not(:empty){background:#fff3cf;padding:6px 12px;border-radius:8px}
+#board .reason[data-correct=true]{background:#e3f4ea}
+#board .analysis-readings li{background:white;border-radius:12px;padding:1em}
+#board .analysis-readings li:only-child{justify-self:stretch}
+#board .analysis-prompt{background:#eef6ec;border-color:#e9ae34}
+#board .chart-panel{border-color:#c5dace;border-radius:12px}
+#board .chart-instructions li{border-radius:7px}
+#board .chart-instructions li[aria-current=step]{background:#ffdc88}
+#board .chart-instructions button{display:block}
+@media(max-width:720px){
+ #board .analysis-options button{line-height:1.55;padding:.42em}
+ #board .analysis-scene{font-size:16px}
+}
+
+.analysis-options:has(+ .reason[data-correct=false]) button[aria-pressed=true]{background:#fff3cf;box-shadow:inset 0 0 0 2px #bd7a1c}
+#board .chart-instructions li:has(button[aria-current=step]){background:#ffdc88}

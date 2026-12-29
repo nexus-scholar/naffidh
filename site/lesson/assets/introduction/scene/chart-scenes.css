@@ -1,0 +1,336 @@
+/* Shared flowchart: also used by the independent assessment. */
+:is(.chart-flow, .chart-scene) {
+  --chart-step-height: clamp(2.05rem, 5.3vh, 3.2rem);
+  --chart-arrow-height: clamp(.68rem, 1.8vh, 1.2rem);
+}
+
+.chart-flow {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--projector-ink, #103e3a);
+  font-size: clamp(1rem, min(2vw, 3.5vh), 1.7rem);
+  line-height: 1.42;
+  list-style: none;
+}
+
+.chart-flow-step {
+  display: grid;
+  justify-items: center;
+  width: min(88%, 13em);
+}
+
+.chart-shape {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: var(--chart-step-height, 2rem);
+  padding-inline: clamp(.2rem, .75vw, .85rem);
+  text-align: center;
+  font-weight: 800;
+}
+
+.chart-shape::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+}
+
+.chart-shape--terminal {
+  width: 68%;
+}
+
+.chart-arrow {
+  position: relative;
+  display: block;
+  width: .75rem;
+  height: var(--chart-arrow-height, 1.2rem);
+  direction: ltr;
+}
+
+.chart-arrow::before,
+.chart-arrow::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.chart-arrow::before {
+  top: 0;
+  bottom: .33rem;
+  width: 2px;
+  background: currentColor;
+}
+
+.chart-arrow::after {
+  bottom: 0;
+  border-top: .35rem solid currentColor;
+  border-right: .27rem solid transparent;
+  border-left: .27rem solid transparent;
+}
+
+.chart-code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: Consolas, "Courier New", monospace;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* Projector scenes */
+.chart-scene {
+  --chart-space: clamp(.4rem, 1.13vh, .95rem);
+  --chart-panel-paper: #fffbf1;
+  width: min(100%, 75rem);
+  margin-inline: auto;
+  padding-block: var(--chart-space);
+  color: var(--projector-ink, #103e3a);
+  font-size: clamp(1rem, min(1.8vw, 3.35vh), 1.65rem);
+  line-height: 1.65;
+}
+
+.chart-scene :is(h1, h2, p, ol, dl, dd) {
+  margin: 0;
+}
+
+.chart-scene .chart-header {
+  margin-block-end: var(--chart-space);
+  padding-inline-start: .65em;
+  border-inline-start: .23em solid var(--projector-accent, #b38232);
+}
+
+.chart-scene .chart-kicker {
+  color: #79551e;
+  font-size: .77em;
+  font-weight: 800;
+}
+
+.chart-scene h1 {
+  font-size: clamp(1.35rem, min(3.1vw, 5vh), 2.65rem);
+  font-weight: 850;
+  line-height: 1.4;
+}
+
+.chart-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--chart-space);
+}
+
+.chart-panel {
+  position: relative;
+  padding: var(--chart-space) clamp(.65rem, 1.7vw, 1.3rem);
+  border: 1px solid var(--projector-rule, #c9b992);
+  border-radius: .55rem;
+  background: var(--chart-panel-paper);
+}
+
+.chart-panel .chart-panel-title,
+.chart-scene .chart-notebook-heading {
+  margin-block-end: .35em;
+  color: #396b61;
+  font-size: .88em;
+  font-weight: 850;
+  line-height: 1.5;
+}
+
+.chart-diagram {
+  background-color: #f7f8ee;
+  background-image:
+    linear-gradient(#51756915 1px, transparent 1px),
+    linear-gradient(90deg, #51756915 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+}
+
+/* Construction: the text rows and growing flowchart share a vertical rhythm. */
+.chart-build .chart-instructions {
+  display: grid;
+  gap: var(--chart-arrow-height);
+  padding: 0;
+  list-style: none;
+}
+
+.chart-instructions li {
+  display: flex;
+  align-items: center;
+  min-height: var(--chart-step-height);
+  padding-inline: .65em;
+  border-inline-start: 3px solid #b4c9bb;
+  border-radius: .25rem;
+  background: #edf2e8;
+  font-weight: 700;
+}
+
+.chart-instructions [aria-current="step"] {
+  border-color: #88591a;
+  background: #f9dc9f;
+}
+
+.chart-scene .chart-empty {
+  display: grid;
+  min-height: 65%;
+  place-items: center;
+  color: #396b61;
+  text-align: center;
+}
+
+/* Notebook copy pauses */
+.chart-notebook {
+  width: min(100%, 65rem);
+}
+
+.chart-scene .chart-notebook-definition {
+  margin-block-end: var(--chart-space);
+  font-weight: 700;
+}
+
+.chart-symbols {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--chart-panel-paper);
+  text-align: start;
+}
+
+.chart-symbols :is(th, td) {
+  padding: .3em .65em;
+  border-block-end: 1px solid var(--projector-rule, #c9b992);
+  text-align: start;
+}
+
+.chart-symbols thead {
+  background: #e4eee4;
+}
+
+.chart-symbols tbody th {
+  width: 43%;
+}
+
+.chart-symbols .chart-shape,
+.chart-symbols .chart-arrow {
+  display: inline-block;
+  width: clamp(1.4rem, 5vw, 3.5rem);
+  min-height: clamp(.9rem, 3vh, 1.75rem);
+  margin-inline-end: .75em;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.chart-example .chart-columns {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+
+.chart-example-notes {
+  display: grid;
+  align-content: start;
+  gap: var(--chart-space);
+  padding-block: .25em;
+}
+
+.chart-test {
+  padding: .55em .8em;
+  border-inline-start: .2em solid var(--projector-accent, #b38232);
+  background: #f3e8cd;
+}
+
+/* Execution: observed state only; an unset register is distinct from zero. */
+.chart-trace .chart-columns {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+}
+
+.chart-state {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--chart-space);
+}
+.chart-state .studio-state { font-size:.86em; }
+.chart-state .studio-cells .cell-value bdi { white-space:nowrap; }
+
+.chart-trial {
+  grid-column: 1 / -1;
+}
+
+.chart-trial p {
+  font-weight: 750;
+}
+
+@media (min-width: 960px) {
+  .chart-scene, .chart-scene .chart-flow, .assessment-chart .chart-flow {
+    --chart-step-height: clamp(35px, 6.15vh, 61px);
+    --chart-arrow-height: clamp(8px, 1.52vh, 16px);
+  }
+  .chart-scene {
+    width: min(100%, 1450px);
+    font-size: clamp(21px, min(2.1vw, 3.9vh), 35px);
+  }
+  .chart-scene h1 {
+    font-size: clamp(30px, min(3.35vw, 5.55vh), 56px);
+  }
+  .chart-scene .chart-flow, .assessment-chart .chart-flow {
+    font-size: clamp(22px, min(2.15vw, 4vh), 36px);
+  }
+  .chart-scene .chart-flow-step, .assessment-chart .chart-flow-step {
+    width: min(95%, 15em);
+  }
+  .chart-trace .chart-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+  }
+  .chart-state .studio-state {
+    font-size: .94em;
+    gap: .48em .64em;
+  }
+}
+
+@media (max-width: 540px) {
+  .chart-scene .chart-columns {
+    gap: .5rem;
+  }
+
+  .chart-trace .chart-columns,
+  .chart-example .chart-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chart-symbols :is(th, td) {
+    padding-inline: .35em;
+  }
+}
+
+@media screen and (max-width:540px) {
+  .chart-flow, .chart-scene { --chart-step-height:34px; --chart-arrow-height:12px; }
+  .chart-build .chart-panel { padding-inline:5px; }
+  .chart-build .chart-instructions li { padding-inline:5px; }
+  .chart-build .chart-flow-step { width:91%; }
+  .chart-build .chart-instructions li:nth-child(4),
+  .chart-build .chart-flow-step:nth-child(4) .chart-shape { min-height:3.3rem; }
+  .chart-trace .chart-columns, #work .lab-demo {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center;
+    gap:8px;
+  }
+  .chart-trace .chart-diagram { padding-inline:4px; }
+  .chart-trace .chart-flow-step, .lab-demo .chart-flow-step { width:89%; }
+  .chart-trace .chart-shape,.lab-demo .chart-shape { min-height:42px; }
+  .chart-trace .chart-code,.lab-demo .chart-code { font-size:14px; }
+  .chart-trace .chart-panel:not(.chart-diagram) { padding:5px; }
+  .chart-state .chart-panel-title { margin:0; }
+  .chart-trace .chart-state, .lab-demo { font-size:16px; }
+  main.projector .lesson :is(.chart-trace,.lab-demo) .studio-memory .studio-cells {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .chart-trace .studio-state .cell,.lab-demo .studio-state .cell {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+  }
+  .chart-trace .studio-cells .cell-label,.lab-demo .studio-cells .cell-label { flex-direction:column; border-bottom:0; }
+  .chart-trace .cell-value,.lab-demo .cell-value { padding-block:0; }
+  .chart-state .chart-panel bdi { white-space:normal; }
+}

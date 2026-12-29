@@ -1,0 +1,139 @@
+/* Offline projection adaptation of Naffidh Lab content/studio.css:
+   .terminal, .node, .node.io, .current, .completed and .wires. */
+.chart-shape {
+  color: #103e3a;
+}
+
+.chart-shape::before {
+  border: 2px solid #20534b;
+  border-radius: 3px;
+  background: #fffdf7;
+}
+
+.chart-shape--terminal {
+  color: #ffdf94;
+}
+
+.chart-shape--terminal::before {
+  border-radius: 2em;
+  background: #113e39;
+}
+
+.chart-shape--io::before {
+  transform: skewX(-16deg);
+}
+
+.chart-shape[aria-current="step"] {
+  color: #103e3a;
+}
+
+.chart-shape[aria-current="step"]::before {
+  border-color: #986117;
+  background: #ffdf94;
+}
+
+.chart-shape[aria-current="step"]::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  width: .58em;
+  height: .78em;
+  background: #754408;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.chart-trace .chart-flow-step:has(~ li [aria-current="step"]) .chart-shape:not(.chart-shape--terminal)::after {
+  content: "✓";
+  position: absolute;
+  left: 6%;
+  color: #126555;
+  font: bold 1em/1 sans-serif;
+}
+
+.chart-arrow {
+  color: #366b63;
+}
+
+.chart-trace .chart-arrow:has(+ [aria-current="step"]) {
+  color: #ad680a;
+}
+
+/* SVG variant for branching paths and paper connectors. */
+.diagram g {
+  fill: #fffdf7;
+  stroke: #20534b;
+  stroke-width: 2;
+}
+
+.diagram .wire {
+  fill: none;
+  stroke: #366b63;
+  stroke-width: 2;
+}
+
+.diagram .decision {
+  fill: #fff4d9;
+}
+
+.diagram .terminal {
+  fill: #113e39;
+}
+
+.diagram text {
+  font: 750 21px Cairo, sans-serif;
+  fill: #103e3a;
+}
+
+.diagram .formula {
+  font: bold 20px Consolas, monospace;
+  unicode-bidi: isolate;
+}
+
+.diagram .terminal:not(.selected) + text {
+  fill: #ffdf94;
+}
+
+.diagram .selected {
+  stroke: #986117;
+  stroke-width: 4;
+  fill: #ffdf94;
+}
+
+/* Match the dotted workspace, shapes and path states in Flow & Algo Studio. */
+@media screen {
+  main.projector :is(svg.diagram,.chart-diagram,.chart-flow:not(.chart-diagram *),.flow:has(.chart-shape)) {
+    background-color:#f0efe3;
+    background-image:radial-gradient(#b6c6b9 1px,transparent 1px);
+    background-size:20px 20px;
+    border-radius:12px;
+  }
+}
+.illustration text { fill:#103e3a; font:750 21px Cairo,sans-serif; }
+.illustration :is(.formula,.big,.variable) { font:bold 21px Consolas,monospace; unicode-bidi:isolate; }
+.illustration .big { font-size:29px; }
+.illustration .variable { fill:#75490b; }
+.illustration text[direction=rtl] { font-family:Cairo,sans-serif; }
+.illustration .small { font:bold 18px Consolas,monospace; }
+.illustration .rule { stroke:#baa977; stroke-width:1.5; fill:none; }
+.illustration .wire { stroke:#366b63; stroke-width:2; fill:none; }
+.illustration :is(.paper,.block) { fill:#fffdf7; stroke:#20534b; stroke-width:2; }
+.illustration .block.decision { fill:#fff4d9; }
+.illustration .block.counted { fill:#e6f1e7; }
+.illustration .block.terminal { fill:#113e39; }
+.illustration .block.selected,.illustration .focus { fill:#ffdf94; stroke:#986117; stroke-width:3; }
+.diagram .badge { fill:#e1ece3; stroke:#98b9a8; stroke-width:1; }
+.diagram .badge.taken { fill:#ffdf94; stroke:#ad680a; }
+.diagram text.branch { fill:#13574d; font:800 17px Cairo,sans-serif; }
+.diagram .taken + text.branch { fill:#573600; }
+@keyframes trace-path { to { stroke-dashoffset:-36; } }
+:is(.diagram,.illustration) .wire.lit {
+  stroke:#ad680a;
+  stroke-width:3;
+  stroke-dasharray:6 3;
+  animation:trace-path 1.15s linear 2;
+}
+
+@media screen and (min-width:960px) {
+  .illustration:is(.number-line,.interval,.classification,.counted-loop) .formula { font-size:23px; }
+  .illustration:is(.classification,.counted-loop) .branch { font-size:19px; }
+}

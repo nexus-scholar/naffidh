@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدَّرْسُ الثَّانِي · اِخْتِبَارُ الْمُخَطَّطِ</title>
+<link rel="stylesheet" href="../../introduction/scene/runtime/player.css">
+<link rel="stylesheet" href="../../introduction/shared/projector.css">
+<link rel="stylesheet" href="../../introduction/shared/monitor.css">
+<link rel="stylesheet" href="opening.css">
+<link rel="stylesheet" href="../../introduction/shared/naffidh-flow.css">
+<link rel="stylesheet" href="lesson.css">
+<link rel="stylesheet" href="../../introduction/shared/mobile.css">
+<script defer src="../../introduction/shared/mobile.js"></script>
+<link rel="stylesheet" href="embed.css"><button hidden id="motion" aria-pressed="true"></button><main class="projector">
+  <div class="lesson">
+    <header>
+      <b>الْمُخَطَّطَاتُ الِانْسِيَابِيَّةُ</b>
+      <select id="chapter" aria-label="اِخْتَرِ النَّشَاطَ"></select>
+      <span id="mode"></span>
+    </header>
+    <section>
+      <h1 id="title"></h1>
+      <div class="experiment">
+        <figure>
+          <div id="panel">
+            <bdi id="width"></bdi>
+            <bdi id="height"></bdi>
+          </div>
+          <figcaption>
+            <span class="face">وَجْهُ اللَّوْحِ</span>
+            <span class="edge">حَافَةُ اللَّوْحِ</span>
+          </figcaption>
+        </figure>
+        <div class="measurements">
+          <h2>تَرْتِيبُ الْعَرْضِ الْمَطْلُوبُ</h2>
+          <div class="quantity face">
+            <strong>١. مِسَاحَةُ الْوَجْهِ</strong>
+            <bdi dir="ltr">S = A × B<span id="area"></span></bdi>
+          </div>
+          <div class="quantity edge">
+            <strong>٢. طُولُ الْحَافَةِ (الْمُحِيطُ)</strong>
+            <bdi dir="ltr">P = 2 × (A + B)<span id="perimeter"></span></bdi>
+          </div>
+        </div>
+        <div class="device">
+          <form id="trial" hidden>
+            <label>A <input id="a" type="number" min="1" max="12" required value="3"></label>
+            <label>B <input id="b" type="number" min="1" max="12" required value="6"></label>
+            <button>شَغِّلْ</button>
+          </form>
+          <div id="screen"></div>
+          <p id="screen-hint"></p>
+        </div>
+        <div class="inspection" hidden>
+          <div id="memory" hidden></div>
+          <div id="writes" hidden>تَعْلِيمَتَا الْعَرْضِ <bdi dir="ltr"></bdi></div>
+        </div>
+      </div>
+      <div id="board" hidden></div>
+      <p id="caption" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<script src="../../introduction/scene/runtime/player.js"></script>
+<script src="../../introduction/scene/runtime/projector-engine.js"></script>
+<script src="../../introduction/shared/monitor.js"></script>
+<script src="rectangle.js"></script>
+<script src="execution.js"></script>
+<script src="diagrams.js"></script>
+<script src="activities.js"></script>
+<script src="opening.js"></script>
+</html>

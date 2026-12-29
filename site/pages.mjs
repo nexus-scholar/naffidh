@@ -7,21 +7,23 @@ const mark=text=>`<span class="mark">${text}<svg aria-hidden="true" viewBox="0 0
 const star=`<svg aria-hidden="true" class="spark" viewBox="0 0 42 46"><path d="M21 2Q20 21 2 23Q19 24 21 44Q24 25 40 23Q23 21 21 2Z" fill="#ffd367" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 
-export function render({lang,section,root,frames}){
+export function render({lang,section,root,frames,lessonContent}){
   const ar=lang==='ar';
   const t=(a,e)=>ar?a:e;
   const home=root+(ar?'':'en/');
   const page=section?section+'/':'';
-  const other=root+(ar?'en/':'')+page;
+  const learning=section.startsWith('learn/');
+  const other=root+(ar?'en/':'')+(learning?'guide/':page);
   const name=t('نَفِّذْ','Naffidh');
   const nav=[['',t('الرئيسية','Home')],['#features',t('المزايا','Features')],['#downloads',t('التنزيلات','Downloads')],
     ['guide/',t('دليل الاستخدام','Tutorial')],['developers/',t('للمطوّرين','Developers')],['engine/',t('المحرّك','Engine')]];
-  const title=section?nav.find(([url])=>url===page)[1]:t('استوديو الخوارزميات','Algorithm Studio');
+  if(ar)nav.splice(1,0,['learn/introduction/','تعلّم']);
+  const title=learning?(section==='learn/flowcharts'?'كيف تختبر مخططًا انسيابيًا؟':'كيف تعمل الخوارزمية؟'):section?nav.find(([url])=>url===page)[1]:t('استوديو الخوارزميات','Algorithm Studio');
   const intro=t('ارسم مخطّطًا انسيابيًا أو اكتب الخوارزمية، ثم نفّذها خطوة بخطوة لترى كيف تتغيّر قيم المتغيّرات في الذاكرة.','Draw a flowchart or write pseudocode, then watch the values in memory change one instruction at a time.');
   const studio=`<a class="button primary" data-studio href="${root}studio/" ${section?'target="_blank" rel="noopener"':''}>${icon('play')}${t('افتح الاستوديو','Open studio')}</a>`;
   const logo=`<a class="brand" href="${home}"><img src="${root}studio/naffidh.svg" alt="" width="44" height="44">${name}</a>`;
   const docs={t,repo,home,root,studio,escape,mark};
-  const body=section==='developers'?developers(docs):section==='engine'?engine(docs):
+  const body=learning?lessonContent:section==='developers'?developers(docs):section==='engine'?engine(docs):
     section==='guide'?guide({t,studio,root,ar,frames}):landing({t,home,studio,ar,frames,intro});
   const description=section==='engine'?t('استخدم محرّك نَفِّذْ في JavaScript لتصحيح التمارين آليًا أو تتبّع تنفيذ الخوارزميات.','Try the Naffidh JavaScript engine. Build a grader, interactive exercise or trace viewer with runnable examples.'):
     section==='developers'?t('أضف محرّر الخوارزميات إلى درس أو استضفه على منصّتك.','Embed the studio, self-host the editor, or build a custom tool using the Naffidh engine.'):intro;
@@ -29,13 +31,13 @@ export function render({lang,section,root,frames}){
 <html lang="${lang}" dir="${ar?'rtl':'ltr'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name} — ${title}</title><meta name="description" content="${description}">
-<link rel="alternate" hreflang="ar" href="${root}${page}"><link rel="alternate" hreflang="en" href="${root}en/${page}">
+${learning?'<link rel="stylesheet" href="lesson.css"><script type="module" src="lesson.js"></script>':`<link rel="alternate" hreflang="ar" href="${root}${page}"><link rel="alternate" hreflang="en" href="${root}en/${page}">`}
 <link rel="icon" href="${root}studio/naffidh.svg"><link rel="stylesheet" href="${root}style.css">
 ${['developers','engine'].includes(section)?`<link rel="stylesheet" href="${root}docs.css">`:''}
 <script defer src="${root}site.js"></script>${section==='engine'?`<script type="module" src="${root}playground.js"></script>`:''}</head>
 <body><a class="skip" href="#main">${t('انتقل إلى المحتوى','Skip to content')}</a>
 <header><div class="wrap top">${logo}
-<nav id="nav" aria-label="${t('التنقل','Main')}">${nav.map(([url,label])=>`<a href="${home}${url}" ${url===page?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
+<nav id="nav" aria-label="${t('التنقل','Main')}">${nav.map(([url,label])=>`<a href="${home}${url}" ${(url===page || (learning && url==='learn/introduction/'))?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
 <div class="tools"><a class="language" href="${other}" lang="${ar?'en':'ar'}">${icon('globe')}${t('English','العربية')}</a>
 <a class="git" href="${repo}" dir="ltr" aria-label="GitHub">${icon('github')}<span>GitHub</span></a>
 <button class="toggle" aria-label="${t('القائمة','Menu')}" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div>

@@ -1,0 +1,14 @@
+{
+  "format": "flow-algo",
+  "version": 3,
+  "project": {
+    "name": "GradeTest",
+    "names": ["M"],
+    "declarations": [{"type":"REAL"}],
+    "blocks": [
+      {"id":"b1","kind":"read","target":"M","expression":""},
+      {"id":"b2","kind":"if","target":"","expression":"M > 10"},
+      {"id":"b3","kind":"write","target":"","expression":"\"نَاجِحٌ\"","scope":"b2:then"}
+    ]
+  }
+}

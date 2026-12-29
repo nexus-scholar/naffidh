@@ -1,0 +1,50 @@
+@import url('../introduction/lesson.css');
+@import url('../introduction/shared/naffidh-flow.css');
+.flowcharts .quiz{display:flex;flex-basis:100%;flex-wrap:wrap;gap:10px}
+.flowcharts .quiz:empty,.flowcharts .coach p:empty{display:none}
+.flowcharts .quiz .button{min-height:42px;padding:8px 20px;font-size:17px}
+.flowcharts .quiz [aria-pressed=true]{background:#ffedc3;border-color:#b9780a}
+.flowcharts .quiz [aria-pressed=true][data-correct=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.flowcharts .coach p[role=status]{flex-basis:100%;font-size:16px;color:#88570c}
+.flowcharts .coach p[data-correct=true]{color:var(--teal)}
+.flowcharts #tank svg{width:100%;display:block;background:radial-gradient(#dfeae3 1px,transparent 1.2px) 50% 50% / 18px 18px,#fbfdf9}
+.flowcharts #tank .travel{stroke:#bb790f;stroke-width:4}
+.flowcharts #tank .selected{transform-box:fill-box;transform-origin:center}
+.flowcharts #volumes{justify-content:center;margin:10px auto 0}
+.flowcharts #volumes button{padding:8px 15px;min-height:42px}
+.flowcharts .answers button[aria-pressed=true]{background:var(--ink);color:white}
+.flowcharts .machineTitle{margin-bottom:10px}
+.flowcharts .intro h1{line-height:1.65}
+.flowcharts .viewer:not(:fullscreen) iframe{height:440px}
+.flowcharts .viewer:not(:fullscreen) iframe[data-step=panel]{height:345px}
+.flowcharts .viewer:not(:fullscreen) iframe:is([data-step=boundary],[data-step=compare]){height:320px}
+@media(max-width:1190px){
+ .flowcharts .viewer:not(:fullscreen) iframe[data-step]{height:630px}
+}
+@media(max-width:650px){
+ .flowcharts .viewer:not(:fullscreen) iframe[data-step]{height:660px}
+ .flowcharts .viewer:not(:fullscreen) iframe:is([data-step=repair],[data-step=fixed],[data-step=trial]){height:740px}
+ .flowcharts .viewer:not(:fullscreen) iframe:is([data-step=boundary],[data-step=compare]){height:410px}
+ .flowcharts .quiz .button{font-size:15px;padding:7px 12px}
+ .flowcharts #volumes button{padding:7px 10px}
+}
+@media(max-width:1190px){
+ .flowcharts .viewer:not(:fullscreen) iframe:is([data-step=inspect],[data-step=repair],[data-step=fixed],[data-step=trial]){height:755px}
+ .flowcharts .viewer:not(:fullscreen) iframe:is([data-step=two],[data-step=four],[data-step=stop]){height:780px}
+}
+@media(min-width:841px) and (max-width:1040px){
+ .flowcharts .viewer:not(:fullscreen) iframe[data-step]{height:465px}
+}
+@media(max-width:650px){
+ .flowcharts .viewer:not(:fullscreen) iframe[data-step=link],
+ .flowcharts .viewer:not(:fullscreen) iframe[data-step=messages]{height:505px}
+}
+.flowcharts .viewer:fullscreen iframe[data-step]{height:100%}
+.flowcharts .quiz button:not([data-correct])[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.flowcharts .viewer:not(:fullscreen) iframe[data-step=boundary]{height:385px}
+@media(max-width:760px){
+ .flowcharts .viewer:not(:fullscreen) iframe[data-step=boundary]{height:470px}
+}
+@media(max-width:650px){
+ .flowcharts .viewer:not(:fullscreen) iframe[data-step=decision]{height:535px}
+}

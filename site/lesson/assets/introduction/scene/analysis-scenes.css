@@ -1,0 +1,145 @@
+/* Lesson 1 · procedure review and motion analysis */
+.analysis-scene {
+  --analysis-ink: var(--projector-ink, #103e3a);
+  --analysis-paper: var(--projector-paper, #faf6eb);
+  --analysis-rule: var(--projector-rule, #c9b992);
+  --analysis-brass: var(--projector-accent, #b38232);
+  display: grid;
+  align-content: start;
+  gap: clamp(.45rem, 1.45vh, 1rem);
+  width: min(100%, 68ch);
+  margin-inline: auto;
+  padding-block: clamp(.4rem, 1.5vh, 1rem);
+  color: var(--analysis-ink);
+  font: 650 clamp(16px, min(2vw, 3.3vh), 35px) / 1.65 var(--projector-font, Cairo, sans-serif);
+}
+
+.analysis-scene,
+.analysis-scene * {
+  box-sizing: border-box;
+}
+
+.analysis-scene :is(h2, p, ul) {
+  margin: 0;
+}
+
+.analysis-scene h2 {
+  padding-inline-start: .4em;
+  border-inline-start: .13em solid var(--analysis-brass);
+  font-size: clamp(1.18em, min(3.15vw, 5.2vh), 1.65em);
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+.analysis-scene .analysis-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45em;
+  padding: 0;
+  list-style: none;
+}
+
+.analysis-scene .analysis-cards li {
+  min-width: 0;
+  padding: .4em .6em;
+  border: 1px solid var(--analysis-rule);
+  border-radius: .4em;
+  background: #fffdf6;
+}
+
+.analysis-scene .analysis-options li,
+.analysis-scene .analysis-corrections li {
+  display: grid;
+  grid-template-columns: 1.55em minmax(0, 1fr);
+  align-items: start;
+  gap: .45em;
+}
+
+.analysis-scene .analysis-plan-letter {
+  border-radius: 50%;
+  background: #eee4ca;
+  color: #624817;
+  font-size: .9em;
+  line-height: 1.72;
+  text-align: center;
+}
+
+.analysis-scene .analysis-corrections li:nth-child(3) {
+  border-color: #16635b;
+  background: #e9f2ed;
+}
+
+.analysis-scene .analysis-prompt {
+  padding: .33em .65em;
+  border-inline-start: .15em solid var(--analysis-brass);
+  background: #f2e9d5;
+}
+
+.analysis-scene .analysis-readings li {
+  border-block-start: .15em solid var(--analysis-brass);
+}
+
+.analysis-scene .analysis-readings li:only-child {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-width: min(100%, 15em);
+}
+
+.analysis-scene .analysis-equation {
+  display: block;
+  margin-block-start: .28em;
+  padding-block-start: .1em;
+  border-block-start: 1px solid var(--analysis-rule);
+  font-size: 1.16em;
+  font-weight: 800;
+  text-align: center;
+}
+
+.analysis-scene--notebook table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffdf6;
+  font-size: .94em;
+}
+
+.analysis-scene--notebook :is(th, td) {
+  padding: .27em .55em;
+  border: 1px solid var(--analysis-rule);
+  text-align: start;
+}
+
+.analysis-scene--notebook thead {
+  background: var(--analysis-ink);
+  color: var(--analysis-paper);
+}
+
+.analysis-scene--notebook tbody th {
+  background: #e9f2ed;
+}
+
+.analysis-scene--notebook code {
+  font-size: .85em;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+@media (min-width: 1100px) and (min-height: 680px) {
+  .analysis-scene {
+    width: min(100%, 1400px);
+    font-size: clamp(24px, min(2.3vw, 3.95vh), 40px);
+  }
+}
+
+@media (max-width: 570px) {
+  .analysis-scene .analysis-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .analysis-scene .analysis-readings li:only-child {
+    justify-self: stretch;
+  }
+
+  .analysis-scene--notebook :is(th, td) {
+    padding-inline: .25em;
+  }
+}

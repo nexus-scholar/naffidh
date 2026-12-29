@@ -1,0 +1,189 @@
+.experiment {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr);
+  gap: 2.2vh 2.6vw;
+  align-items: center;
+}
+
+.lesson > section {
+  margin-block: auto;
+  font-size: clamp(17px, min(2vw, 3.7vh), 34px);
+}
+
+h1 {
+  margin: 0 0 2vh;
+  font-size: 1.55em;
+}
+
+figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  padding-top: 2em;
+  grid-template-columns: minmax(0,1fr);
+  padding-left: 4.8em;
+}
+
+#panel {
+  position: relative;
+  height: calc(min(24vh, 14.5vw, 268px) * var(--scale));
+  box-sizing: content-box;
+  border: .24em solid #916522;
+  background-color: #d7ede6;
+  background-image: linear-gradient(#38766866 1px, transparent 1px),
+                    linear-gradient(90deg, #38766866 1px, transparent 1px);
+  background-size: var(--cell-width) var(--cell-height);
+}
+
+#panel bdi {
+  position: absolute;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+#width {
+  left: 50%;
+  bottom: calc(100% + .24em);
+  transform: translateX(-50%);
+}
+
+#height {
+  top: 50%;
+  right: calc(100% + .7em);
+  transform: translateY(-50%);
+}
+
+figcaption {
+  padding-top:.9em;
+  transform:translateX(-3em);
+  display:flex;
+  gap:1.25em;
+  white-space:nowrap;
+  font-size:.8em;
+}
+.face { --ink:#166b60; }
+.edge { --ink:#916522; }
+figcaption span { color:var(--ink); font-weight:800; }
+figcaption span::before {
+  content:"";
+  display:inline-block;
+  width:.8em;
+  height:.8em;
+  margin-inline-end:.4em;
+  vertical-align:middle;
+  background:#b5ddd2;
+}
+figcaption .edge::before { background:transparent; border:.15em solid var(--ink); }
+.measurements { display:grid; gap:.65em; }
+.measurements h2 { margin:0; font-size:1em; }
+.quantity { border-inline-start:.18em solid var(--ink); padding-inline-start:.7em; }
+.quantity strong { display:block; color:var(--ink); font-size:.94em; }
+.quantity bdi, #writes bdi { display:block; font:bold .95em/1.65 Consolas,monospace; }
+.quantity bdi { text-align:left; }
+.quantity span { color:var(--ink); }
+#screen-hint { margin:.6em 0 0; font-size:.82em; text-align:center; }
+#board .studio-monitor { margin-top:.8em; }
+.inspection { grid-column:1/-1; display:flex; justify-content:center; gap:3vw; }
+.inspection > div {
+  display:flex;
+  gap:1em;
+  align-items:center;
+  padding:.28em .8em;
+  border-radius:.35em;
+  background:#e0eee4;
+  font-weight:750;
+}
+#writes bdi { white-space:pre; }
+.inspection { align-items:center; }
+.inspection #memory { padding:0; background:transparent; }
+#memory .studio-memory { display:flex; gap:.7em; align-items:center; font-size:.86em; }
+#memory .studio-cells { width:12em; }
+#board .studio-state { font-size:.87em; }
+#board .studio-state .studio-monitor { margin-top:0; }
+@media (min-width:761px) {
+  .experiment:has(.inspection:not([hidden])) figure { padding-top:1.75em; }
+  .experiment:has(.inspection:not([hidden])) .measurements { gap:.35em; }
+  .experiment:has(.inspection:not([hidden])) { row-gap:1vh; }
+}
+#writes { background:#fff3d4; }
+#caption { margin: .6em 0; }
+#caption[hidden], #screen-hint:empty { display:none; }
+
+@media (max-width: 760px) {
+  .experiment {
+    grid-template-columns: 1fr;
+    gap: 1em;
+  }
+
+  #panel {
+    height: calc(min(18vh, 33vw) * var(--scale));
+  }
+
+  figure { padding-left:2em; }
+  figcaption { transform:translateX(-1.25em); }
+  .measurements { gap:.4em; }
+  .inspection { flex-direction:column; }
+  .inspection > div { flex-wrap:wrap; gap:.2em .6em; }
+}
+@media (min-width:761px) and (max-height:650px) {
+  .experiment { gap:1.35vh 2vw; }
+  .experiment:has(.inspection:not([hidden])) { font-size:.92em; }
+  .experiment:has(.inspection:not([hidden])) #panel { height:calc(20vh * var(--scale)); }
+  .experiment:has(.inspection:not([hidden])) #screen-hint { display:none; }
+  .experiment + #board[hidden] + #caption { margin-bottom:0; }
+}
+#trial {
+  margin-bottom:.6em;
+  font-size:.9em;
+  direction: ltr;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+#trial :is(input, button) {
+  font: inherit;
+  border: 1px solid #916522;
+  border-radius: 5px;
+  color: inherit;
+  background: #fffdf7;
+}
+
+#trial input { width: 3em; }
+#trial button { cursor: pointer; padding-inline: .8em; }
+#trial[hidden] { display: none; }
+
+.area-device { flex:1.15; min-width:0; }
+#board .area-device .studio-state:has(.studio-memory):has(.studio-monitor) { grid-template-columns:1fr; }
+#board .area-device .studio-monitor { max-width:16em; }
+#board .notes button { font:inherit; cursor:pointer; padding:.18em .85em; color:inherit; border:1px solid #986117; background:#f8d58d; border-radius:.45em; }
+@media(max-width:760px) { .area-device { width:100%; } }
+
+.compare-writes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6em; font-size:.83em; }
+.compare-writes .studio-memory { grid-column:1/-1; }
+@media screen and (max-width:720px) {
+  .experiment { gap:14px; }
+  .experiment:has(.inspection:not([hidden])) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .experiment :is(figure,.measurements,#writes) { grid-column:1/-1; }
+  .experiment .inspection { display:contents; }
+  .experiment #memory { grid-area:3/1; }
+  .experiment #memory .studio-memory { display:block; width:100%; }
+  .experiment #memory .studio-cells { width:100%; }
+  .experiment .device { min-width:0; }
+  .experiment .device:has(#trial:not([hidden])) { grid-column:1/-1; }
+  .experiment #writes { justify-content:center; }
+  .experiment #screen-hint { line-height:1.6; }
+  .experiment figure { padding-top:1.8em; }
+  .experiment #trial :is(input,button) { font-size:16px; min-height:44px; }
+  #board .area-device .studio-monitor { max-width:none; }
+  #board .notes table { font-size:16px; }
+}
+#board .notes table + .studio-state { margin-top:.6em; font-size:.8em; }
+#board .notes .studio-monitor bdi { color:inherit; }
+@media(min-width:761px) and (max-height:800px) {
+  #board .notes:has(.compare-writes), #board .notes:has(table + .studio-state) { font-size:.9em; }
+  .lesson > section:has(.compare-writes, table + .studio-state) #caption { margin-bottom:0; }
+  .lesson > section:has(.compare-writes, table + .studio-state) h1 { margin-bottom:1vh; }
+  #board .notes:has(.compare-writes) p { line-height:1.55; margin-block:.25em; }
+  #board .notes:has(table + .studio-state) :is(th,td) { padding-block:.14em; }
+}

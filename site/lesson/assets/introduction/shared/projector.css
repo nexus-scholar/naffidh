@@ -1,0 +1,226 @@
+/* The projection face is local. Keep Cairo for the print layouts and Latin labels. */
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("fonts/NotoSansArabic.woff2") format("woff2");
+  font-weight: 400 700;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: Cairo;
+  src: url("fonts/Cairo-arabic.woff2");
+  font-weight: 400 900;
+}
+
+@font-face {
+  font-family: Cairo;
+  src: url("fonts/Cairo-latin.woff2");
+  font-weight: 400 900;
+  unicode-range: U+0000-00FF;
+}
+
+/* Palette and projection surface */
+body:has(> main.projector),
+main.projector {
+  --projector-ink: #103e3a;
+  --projector-paper: #faf6eb;
+  --projector-rule: #c9b992;
+  --projector-accent: #b38232;
+  --projector-button-border: #ac905a;
+  --projector-motion-ink: #16635b;
+  --projector-bar-text: #fff4cf;
+  --projector-next-fill: #f8d58d;
+  --projector-font: "Noto Sans Arabic", Cairo, sans-serif;
+  background: var(--projector-paper);
+}
+
+body:has(> main.projector) {
+  margin: 0;
+}
+
+main.projector {
+  position: relative;
+  overflow: auto;
+  color: var(--projector-ink);
+  font: 600 clamp(16px, 1.5vw, 26px) / 1.65 var(--projector-font);
+  font-synthesis-weight: none;
+}
+
+main.projector .lesson :is(.studio-monitor h2,.apparatus,.lab-run button),
+:is(main.projector,.diagram-viewer) svg text:is([direction="rtl"],.branch,.caption),
+dialog.diagram-viewer {
+  font-family:"Noto Sans Arabic", Cairo, sans-serif;
+}
+
+/* Leave room for the upper marks in بِدَايَةٌ and نِهَايَةٌ. */
+:is(main.projector,.diagram-viewer) .chart-shape--terminal {
+  padding-block:.23em .13em;
+}
+:is(main.projector,.diagram-viewer) svg text.branch { transform:translateY(1px); }
+
+:where(main.projector, main.projector *) {
+  box-sizing: border-box;
+}
+
+:where(main.projector) [hidden] {
+  display: none !important;
+}
+
+/* Lesson frame and header */
+main.projector > .lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  width: min(91%, 1520px);
+  min-height: 100dvh;
+  margin: auto;
+  padding: 2vh 0 84px;
+}
+
+main.projector > .lesson > header {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding-bottom: 1vh;
+  border-bottom: 1px solid var(--projector-rule);
+}
+
+main.projector > .lesson > header b {
+  margin-inline-end: auto;
+  padding-right: .75em;
+  border-right: 5px solid var(--projector-accent);
+}
+
+main.projector > .lesson > header button {
+  padding: .15em .85em;
+  border: 1px solid var(--projector-button-border);
+  border-radius: 30px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+main.projector > .lesson > header #motion::before {
+  color: var(--projector-motion-ink);
+  content: "✓ ";
+}
+
+main.projector > .lesson > header #motion[aria-pressed="false"]::before {
+  content: "– ";
+}
+
+@media (max-width: 540px) {
+  main.projector > .lesson > header {
+    gap: .4em;
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 550px) {
+  main.projector > .lesson {
+    gap: 0;
+    width: 96%;
+    padding: 0 0 73px;
+  }
+
+  main.projector > .lesson > header {
+    padding: 0;
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 410px) {
+  main.projector > .lesson > header {
+    justify-content: space-between;
+  }
+
+  main.projector > .lesson > header b {
+    display: none;
+  }
+}
+
+/* Studio navigation overrides (loaded after the player stylesheet) */
+:where(main.projector) .studio-controls[data-mode="interactive"] {
+  position: fixed;
+  inset-inline: 0;
+  gap: 4px;
+  width: min(96%, 1100px);
+  margin: auto;
+  padding: 7px 10px;
+  background: var(--projector-ink);
+  color: var(--projector-bar-text);
+  font: 600 clamp(16px, 1.5vw, 22px) / 1.6 var(--projector-font);
+}
+
+:where(main.projector) .studio-controls .studio-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+:where(main.projector) .studio-controls[data-navigation="true"] {
+  grid-template-columns: 44px minmax(0, 1fr) auto minmax(0, 1fr) 44px;
+}
+
+:where(main.projector) .studio-progress {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:where(main.projector) .studio-controls [data-action="next"]:enabled {
+  background: var(--projector-next-fill);
+  color: var(--projector-ink);
+}
+
+/* Keep both actions labeled, including in narrow preview panes. */
+:where(main.projector) .studio-controls :is([data-action="next"], [data-action="previous"]) {
+  justify-self: start;
+  width: auto;
+  max-width: 100%;
+  white-space: normal;
+  padding: 0 .8em;
+  border-radius: 99px;
+  font: inherit;
+}
+
+:where(main.projector) .studio-controls [data-action="next"] {
+  justify-self: end;
+}
+
+:where(main.projector) .studio-controls :is([data-action="next"], [data-action="previous"]) .studio-icon {
+  display: none;
+}
+
+:where(main.projector) .studio-controls :is([data-action="next"], [data-action="previous"])::after {
+  content: attr(aria-label);
+}
+
+@media (max-width: 539px) {
+  :where(main.projector) .studio-controls[data-navigation="true"] {
+    gap: 2px;
+    padding-inline: 4px;
+    font-size: 14px;
+  }
+
+  :where(main.projector) .studio-controls :is([data-action="next"], [data-action="previous"]) {
+    padding-inline: .35em;
+    line-height: 1.5;
+  }
+}
+
+/* Let short activities occupy the same reading area as a worked diagram. */
+@media (min-width: 900px) and (min-height: 650px) {
+  main.projector .lesson > section:has(> #board) {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  main.projector .lesson .notes p { line-height: 1.82; margin-block: .62em; }
+  main.projector .lesson .analysis-scene { gap:2.3vh; line-height:1.8; }
+  main.projector .lesson .analysis-cards { gap:.75em; }
+  main.projector .lesson .chart-scene { --chart-space:1.7vh; }
+  main.projector .lesson #work p { margin-block:.7em; }
+  main.projector .lesson #definition { line-height: 1.85; }
+  main.projector .lesson #scene #question { margin-block: .7em; }
+}

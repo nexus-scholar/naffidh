@@ -1,0 +1,257 @@
+.apparatus {
+  --ap-ink: #123e39;
+  --ap-dark: #103733;
+  --ap-ivory: #fff9eb;
+  --ap-brass: #a87425;
+  --ap-light-brass: #e9bf71;
+  container-type: inline-size;
+  width: 100%;
+  height: clamp(145px, 25vh, 280px);
+  color: var(--ap-ink);
+  font: 700 1rem/1.4 Cairo, sans-serif;
+}
+
+.apparatus *,
+.apparatus *::before,
+.apparatus *::after {
+  box-sizing: border-box;
+}
+
+.apparatus [hidden] {
+  display: none;
+}
+
+.apparatus__bench {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) clamp(22px, 7%, 100px) minmax(0, 2.55fr) clamp(22px, 7%, 100px) minmax(0, 1fr);
+  align-items: center;
+  height: 100%;
+  padding: clamp(7px, 1.5vh, 18px) clamp(6px, 2cqi, 24px);
+  border: 1px solid #c9b38a;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 1px 1px, #a58c5e38 1px, transparent 1.25px) 50% 50% / 12px 12px,
+    linear-gradient(180deg, #fcf6e8, #f2e8d2);
+  box-shadow: inset 0 0 0 3px #fcf6e8;
+}
+
+.apparatus__port {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 0;
+  height: clamp(46px, 9vh, 96px);
+}
+
+.apparatus__label {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: clamp(.75rem, 2.15cqi, 1.45rem);
+  line-height: 1.45;
+}
+
+.apparatus__socket {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  padding-inline: 2px;
+  border: 1px solid #b8a073;
+  border-block: 2px solid var(--ap-brass);
+  border-radius: 4px;
+  background: var(--ap-ivory);
+  box-shadow: 0 2px 0 #7c571e25;
+  color: var(--ap-ink);
+  font-size: clamp(1.18rem, min(4.8cqi, 6vh), 3.5rem);
+}
+
+.apparatus__socket:empty::after {
+  display: block;
+  width: .65em;
+  border-top: 2px solid currentColor;
+  opacity: .36;
+  content: "";
+}
+
+.apparatus__socket bdi {
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.apparatus__selector {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding-inline: clamp(0px, .7cqi, 8px);
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.apparatus__selector:focus-visible {
+  outline: 2px solid var(--ap-ink);
+  outline-offset: 3px;
+}
+
+.apparatus__flow {
+  display: block;
+  width: 100%;
+  height: clamp(18px, 4vh, 32px);
+  overflow: visible;
+  direction: ltr;
+}
+
+.apparatus__flow path {
+  fill: none;
+  stroke: var(--ap-brass);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.apparatus__core {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: stretch;
+  min-width: 0;
+  height: 100%;
+  padding: clamp(6px, 1.1vh, 15px) clamp(5px, 1.5cqi, 24px);
+  border: 1px solid #153a34;
+  border-radius: 8px;
+  background: linear-gradient(155deg, #21504a, var(--ap-dark) 66%);
+  box-shadow: inset 0 0 0 3px #0e302b, inset 0 0 0 4px #e9bf7175, 0 3px 0 #0a2c28;
+  color: var(--ap-ivory);
+  text-align: center;
+}
+
+.apparatus__mode {
+  color: var(--ap-light-brass);
+  font-size: clamp(.77rem, 2.3cqi, 1.65rem);
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.apparatus__seal {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  justify-self: center;
+  height: 93%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  color: var(--ap-light-brass);
+}
+
+.apparatus__seal svg,
+.apparatus__seal span {
+  grid-area: 1 / 1;
+}
+
+.apparatus__seal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+}
+
+.apparatus__dial-rim {
+  fill: #102f2c;
+  opacity: .75;
+}
+
+.apparatus__dial-ticks {
+  stroke-width: 2;
+  stroke-dasharray: 1 3;
+  opacity: .52;
+}
+
+.apparatus__dial-cross {
+  stroke-width: 1.5;
+}
+
+.apparatus__seal span {
+  font-size: clamp(2rem, min(9cqi, 10vh), 6rem);
+  line-height: 1;
+}
+
+.apparatus__interior {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  height: 100%;
+  padding-top: 3px;
+}
+
+main.projector .apparatus .studio-memory > h2 { color: var(--ap-ivory); }
+.apparatus__port--output { height:auto; }
+main.projector .apparatus .studio-monitor output { font-size:clamp(1rem,13cqi,2.2rem); }
+main.projector .apparatus .studio-monitor h2 {
+  font-size: min(9.3cqi, 1.4rem);
+}
+@media (min-width: 960px) {
+  main.projector .apparatus {
+    height: clamp(164px, 33vh, 365px);
+    font-size: clamp(23px, min(2.55vw, 4.1vh), 40px);
+  }
+  .apparatus__bench {
+    grid-template-columns: minmax(0, 1fr) 6% minmax(0, 2.3fr) 6% minmax(0, 1.3fr);
+  }
+  /* The open box must accommodate the typed register and its heading. */
+  main.projector .apparatus:has(.studio-memory) { height:auto; }
+  .apparatus:has(.studio-memory) :is(.apparatus__bench, .apparatus__core, .apparatus__interior) {
+    height:auto;
+    grid-template-rows:auto;
+  }
+  main.projector .apparatus .studio-monitor output { font-size: 1.48em; }
+  main.projector .apparatus .studio-monitor h2 { font-size: .76em; }
+  main.projector .apparatus .studio-memory > h2 { font-size: .84em; }
+}
+@media (max-width: 640px) {
+  .apparatus__bench {
+    grid-template-columns: minmax(0, 1fr) 4% minmax(0, 2fr) 4% minmax(0, 1.3fr);
+  }
+  .apparatus__interior .studio-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: .82rem;
+  }
+  .apparatus__interior .studio-cells .cell-label small { font-size: .56rem; }
+  main.projector .apparatus .studio-monitor h2::before { display: none; }
+}
+
+/* On a phone the path runs from top to bottom. */
+@media screen and (max-width:720px) {
+  .apparatus { height:auto; }
+  .apparatus__bench {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto 22px auto 22px auto;
+    justify-items:center;
+    padding:12px;
+  }
+  .apparatus__port--input { height:48px; grid-template-columns:auto 6em; gap:12px; align-items:center; }
+  .apparatus__label { position:static; margin:0; font-size:16px; }
+  .apparatus__socket { height:100%; }
+  .apparatus__core { width:100%; height:auto; padding:10px; grid-template-rows:auto auto; }
+  .apparatus__mode { font-size:15px; }
+  .apparatus__seal { height:80px; }
+  .apparatus__port--output { width:100%; }
+  .apparatus__flow { width:21px; height:17px; transform:rotate(-90deg); }
+  main.projector .apparatus .studio-monitor h2::before { display:block; }
+  #scene #retry[hidden] { display:none !important; }
+  #scene #record:empty { display:none; }
+  #scene #record { margin:10px 0; min-height:0; }
+  #scene .prediction-task { font-size:17px; }
+}
